@@ -1,0 +1,52 @@
+package tc.magiccraft.client.gui;
+
+/** Pure radial geometry for the spell wheel so selection math can be unit-tested without a client. */
+public final class SpellWheelLayout {
+    private SpellWheelLayout() {
+    }
+
+    public record Point(double x, double y) {
+    }
+
+    /** Center position of item {@code index} evenly spaced clockwise starting at 12 o'clock. */
+    public static Point itemCenter(int index, int count, double centerX, double centerY, double radius) {
+        double angle = centerAngle(index, count);
+        return new Point(centerX + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius);
+    }
+
+    /** Center angle (radians, 0 at +X, -PI/2 at 12 o'clock) for sector {@code index}. */
+    public static double centerAngle(int index, int count) {
+        return -Math.PI / 2.0 + (2.0 * Math.PI * index) / Math.max(1, count);
+    }
+
+    /**
+     * Which slice the pointer is inside, or {@code -1} when inside the center deadzone, outside
+     * the wheel, or when there are no spells.
+     */
+    public static int hoveredIndex(
+            double mouseX,
+            double mouseY,
+            double centerX,
+            double centerY,
+            int count,
+            double innerRadius,
+            double outerRadius) {
+        if (count <= 0) {
+            return -1;
+        }
+        double dx = mouseX - centerX;
+        double dy = mouseY - centerY;
+        double dist = Math.hypot(dx, dy);
+        if (dist < innerRadius || dist > outerRadius) {
+            return -1;
+        }
+        if (count == 1) {
+            return 0;
+        }
+        double angleFromTop = Math.atan2(dy, dx) + Math.PI / 2.0;
+        double fullCircle = 2.0 * Math.PI;
+        double normalized = ((angleFromTop % fullCircle) + fullCircle) % fullCircle;
+        double sector = fullCircle / count;
+        return (int) Math.floor((normalized + sector / 2.0) / sector) % count;
+    }
+}

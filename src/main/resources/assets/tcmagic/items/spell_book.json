@@ -1,0 +1,125 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "tcmagic:spell",
+    "cases": [
+      {
+        "when": "tcmagic:lumos",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16769658
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:wingardium_leviosa",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 12167167
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:expelliarmus",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16742973
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:stupefy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 14690350
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:protego",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 8377599
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:accio",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 7332000
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "tcmagic:item/spell_book",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": 16777215
+        },
+        {
+          "type": "minecraft:constant",
+          "value": 10132122
+        }
+      ]
+    }
+  }
+}

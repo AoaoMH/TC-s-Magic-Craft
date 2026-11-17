@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "TCMAGIC_WAND_CAST",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "tc/magiccraft/client/WandRenderExtensions",
+        "field": "WAND_CAST_POSE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:stick",
+    "W": "minecraft:spruce_sapling",
+    "C": "minecraft:leather"
+  },
+  "pattern": [
+    "WC",
+    "# "
+  ],
+  "result": {
+    "id": "tcmagic:holly_wand",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:dragon_heartstring"
+    }
+  }
+}

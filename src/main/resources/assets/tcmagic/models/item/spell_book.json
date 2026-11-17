@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tcmagic:item/spell_book",
+    "layer1": "tcmagic:item/spell_book_emblem"
+  }
+}

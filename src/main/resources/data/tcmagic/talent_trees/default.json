@@ -1,0 +1,318 @@
+{
+  "nodes": [
+    {
+      "id": "tcmagic:arcane_awakening",
+      "name": "talent.tcmagic.arcane_awakening.name",
+      "description": "talent.tcmagic.arcane_awakening.description",
+      "x": 0,
+      "y": 0,
+      "cost": 1,
+      "prerequisites": [],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:spell_power",
+          "amount": 0.05,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "tcmagic:proficiency_gain",
+          "amount": 0.05,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/lumos.png"
+    },
+    {
+      "id": "tcmagic:potency_1",
+      "name": "talent.tcmagic.potency_1.name",
+      "description": "talent.tcmagic.potency_1.description",
+      "x": 0,
+      "y": -64,
+      "cost": 1,
+      "prerequisites": ["tcmagic:arcane_awakening"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:spell_power",
+          "amount": 0.08,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/stupefy.png"
+    },
+    {
+      "id": "tcmagic:potency_2",
+      "name": "talent.tcmagic.potency_2.name",
+      "description": "talent.tcmagic.potency_2.description",
+      "x": -52,
+      "y": -128,
+      "cost": 1,
+      "prerequisites": ["tcmagic:potency_1"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:spell_power",
+          "amount": 0.12,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/stupefy.png"
+    },
+    {
+      "id": "tcmagic:potency_3",
+      "name": "talent.tcmagic.potency_3.name",
+      "description": "talent.tcmagic.potency_3.description",
+      "x": 52,
+      "y": -128,
+      "cost": 1,
+      "prerequisites": ["tcmagic:potency_1"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:spell_power",
+          "amount": 0.15,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/wingardium_leviosa.png"
+    },
+    {
+      "id": "tcmagic:potency_capstone",
+      "name": "talent.tcmagic.potency_capstone.name",
+      "description": "talent.tcmagic.potency_capstone.description",
+      "x": 0,
+      "y": -192,
+      "cost": 2,
+      "prerequisites": ["tcmagic:potency_2", "tcmagic:potency_3"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:spell_power",
+          "amount": 0.25,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/expelliarmus.png"
+    },
+    {
+      "id": "tcmagic:quickness_1",
+      "name": "talent.tcmagic.quickness_1.name",
+      "description": "talent.tcmagic.quickness_1.description",
+      "x": -72,
+      "y": 0,
+      "cost": 1,
+      "prerequisites": ["tcmagic:arcane_awakening"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:cooldown_reduction",
+          "amount": 0.04,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/protego.png"
+    },
+    {
+      "id": "tcmagic:quickness_2",
+      "name": "talent.tcmagic.quickness_2.name",
+      "description": "talent.tcmagic.quickness_2.description",
+      "x": -144,
+      "y": -44,
+      "cost": 1,
+      "prerequisites": ["tcmagic:quickness_1"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:cooldown_reduction",
+          "amount": 0.05,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/protego.png"
+    },
+    {
+      "id": "tcmagic:quickness_3",
+      "name": "talent.tcmagic.quickness_3.name",
+      "description": "talent.tcmagic.quickness_3.description",
+      "x": -144,
+      "y": 44,
+      "cost": 1,
+      "prerequisites": ["tcmagic:quickness_1"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:cooldown_reduction",
+          "amount": 0.05,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/expelliarmus.png"
+    },
+    {
+      "id": "tcmagic:quickness_capstone",
+      "name": "talent.tcmagic.quickness_capstone.name",
+      "description": "talent.tcmagic.quickness_capstone.description",
+      "x": -216,
+      "y": 0,
+      "cost": 2,
+      "prerequisites": ["tcmagic:quickness_2", "tcmagic:quickness_3"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:cooldown_reduction",
+          "amount": 0.08,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/protego.png"
+    },
+    {
+      "id": "tcmagic:reach_1",
+      "name": "talent.tcmagic.reach_1.name",
+      "description": "talent.tcmagic.reach_1.description",
+      "x": 72,
+      "y": 0,
+      "cost": 1,
+      "prerequisites": ["tcmagic:arcane_awakening"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:cast_range",
+          "amount": 0.08,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/accio.png"
+    },
+    {
+      "id": "tcmagic:reach_2",
+      "name": "talent.tcmagic.reach_2.name",
+      "description": "talent.tcmagic.reach_2.description",
+      "x": 144,
+      "y": -44,
+      "cost": 1,
+      "prerequisites": ["tcmagic:reach_1"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:cast_range",
+          "amount": 0.10,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/accio.png"
+    },
+    {
+      "id": "tcmagic:reach_3",
+      "name": "talent.tcmagic.reach_3.name",
+      "description": "talent.tcmagic.reach_3.description",
+      "x": 144,
+      "y": 44,
+      "cost": 1,
+      "prerequisites": ["tcmagic:reach_1"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:cast_range",
+          "amount": 0.12,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/wingardium_leviosa.png"
+    },
+    {
+      "id": "tcmagic:reach_capstone",
+      "name": "talent.tcmagic.reach_capstone.name",
+      "description": "talent.tcmagic.reach_capstone.description",
+      "x": 216,
+      "y": 0,
+      "cost": 2,
+      "prerequisites": ["tcmagic:reach_2", "tcmagic:reach_3"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:cast_range",
+          "amount": 0.20,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/expelliarmus.png"
+    },
+    {
+      "id": "tcmagic:study_1",
+      "name": "talent.tcmagic.study_1.name",
+      "description": "talent.tcmagic.study_1.description",
+      "x": 0,
+      "y": 64,
+      "cost": 1,
+      "prerequisites": ["tcmagic:arcane_awakening"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:proficiency_gain",
+          "amount": 0.10,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/lumos.png"
+    },
+    {
+      "id": "tcmagic:study_2",
+      "name": "talent.tcmagic.study_2.name",
+      "description": "talent.tcmagic.study_2.description",
+      "x": -52,
+      "y": 128,
+      "cost": 1,
+      "prerequisites": ["tcmagic:study_1"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:proficiency_gain",
+          "amount": 0.15,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/lumos.png"
+    },
+    {
+      "id": "tcmagic:study_3",
+      "name": "talent.tcmagic.study_3.name",
+      "description": "talent.tcmagic.study_3.description",
+      "x": 52,
+      "y": 128,
+      "cost": 1,
+      "prerequisites": ["tcmagic:study_1"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:proficiency_gain",
+          "amount": 0.15,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "tcmagic:cooldown_reduction",
+          "amount": 0.03,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/accio.png"
+    },
+    {
+      "id": "tcmagic:archmage_mastery",
+      "name": "talent.tcmagic.archmage_mastery.name",
+      "description": "talent.tcmagic.archmage_mastery.description",
+      "x": 0,
+      "y": 192,
+      "cost": 2,
+      "prerequisites": ["tcmagic:study_2", "tcmagic:study_3"],
+      "modifiers": [
+        {
+          "attribute": "tcmagic:spell_power",
+          "amount": 0.15,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "tcmagic:cooldown_reduction",
+          "amount": 0.05,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "tcmagic:cast_range",
+          "amount": 0.15,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "tcmagic:proficiency_gain",
+          "amount": 0.25,
+          "operation": "add_value"
+        }
+      ],
+      "icon": "tcmagic:textures/gui/spell/lumos.png"
+    }
+  ]
+}

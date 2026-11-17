@@ -1,0 +1,16 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="tcmagic_gametest"
+version="0.0.0"
+displayName="TC's Magic Craft Game Tests"
+description='''
+Development-only game tests for TC's Magic Craft. Never shipped.
+'''
+
+[[dependencies.tcmagic_gametest]]
+    modId="tcmagic"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

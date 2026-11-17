@@ -1,0 +1,134 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "tcmagic:wand_core",
+    "cases": [
+      {
+        "when": "tcmagic:phoenix_feather",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/hawthorn_wand",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 13120046
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/hawthorn_wand_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 13120046
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16755242
+              }
+            ]
+          }
+        }
+      },
+      {
+        "when": "tcmagic:unicorn_hair",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/hawthorn_wand",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 14278376
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/hawthorn_wand_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 14278376
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 8186111
+              }
+            ]
+          }
+        }
+      },
+      {
+        "when": "tcmagic:dragon_heartstring",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/hawthorn_wand",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 7028640
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/hawthorn_wand_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 7028640
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 13982975
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "tcmagic:lit",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "tcmagic:item/hawthorn_wand",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": 9080728
+          }
+        ]
+      },
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "tcmagic:item/hawthorn_wand_lit",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": 9080728
+          },
+          {
+            "type": "minecraft:constant",
+            "value": 10478335
+          }
+        ]
+      }
+    }
+  }
+}
