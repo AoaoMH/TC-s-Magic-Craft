@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " AT",
+    " SB",
+    "E  "
+  ],
+  "key": {
+    "T": "tcmagic:eclipse_core",
+    "A": "tcmagic:moonstone",
+    "B": "tcmagic:moonstone",
+    "S": "minecraft:blaze_rod",
+    "E": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "tcmagic:archmage_staff_blank"
+  }
+}

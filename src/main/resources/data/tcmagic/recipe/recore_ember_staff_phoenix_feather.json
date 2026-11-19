@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:ember_staff",
+  "addition": "minecraft:feather",
+  "result": {
+    "id": "tcmagic:ember_staff",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:phoenix_feather"
+    }
+  }
+}

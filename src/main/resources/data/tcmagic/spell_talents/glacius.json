@@ -1,0 +1,175 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.0
+            }
+          ]
+        },
+        {
+          "id": "power_1",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_2",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "freeze",
+          "perk": "tcmagic:glacius/freeze",
+          "icon": "tcmagic:root"
+        },
+        {
+          "id": "shatter",
+          "perk": "tcmagic:glacius/shatter",
+          "icon": "tcmagic:vulnerable_mark"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_4",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 1.5
+            }
+          ]
+        },
+        {
+          "id": "range_4",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_5",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "frost_nova",
+          "perk": "tcmagic:glacius/frost_nova",
+          "icon": "tcmagic:area_spread"
+        },
+        {
+          "id": "ice_form",
+          "perk": "tcmagic:glacius/ice_form",
+          "tags": [
+            "tcmagic:environment"
+          ],
+          "icon": "tcmagic:ice"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        },
+        {
+          "id": "duration_7",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_8",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "deep_chill",
+          "perk": "tcmagic:glacius/deep_chill",
+          "icon": "tcmagic:control"
+        },
+        {
+          "id": "cooldown_9",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "encase_ice",
+          "perk": "tcmagic:glacius/encase_ice",
+          "icon": "tcmagic:stun"
+        },
+        {
+          "id": "ice_armor",
+          "perk": "tcmagic:glacius/ice_armor",
+          "tags": [
+            "tcmagic:defense"
+          ],
+          "icon": "tcmagic:defense"
+        }
+      ]
+    }
+  ]
+}

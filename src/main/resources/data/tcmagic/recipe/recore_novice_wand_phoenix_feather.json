@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:novice_wand",
+  "addition": "minecraft:feather",
+  "result": {
+    "id": "tcmagic:novice_wand",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:phoenix_feather"
+    }
+  }
+}

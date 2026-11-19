@@ -9,6 +9,12 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.JsonOps;
+
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
@@ -31,15 +37,45 @@ class MagicDataTest {
                 Map.of(first, 200, second, 100),
                 7,
                 130,
-                List.of(TcMagic.id("talent_a"), TcMagic.id("talent_b")),
-                Optional.of(GlobalPos.of(Level.NETHER, new BlockPos(12, -40, 3000))));
+                Map.of(first, List.of("opt_1", "opt_2"), second, List.of("opt_a")),
+                Optional.of(GlobalPos.of(Level.NETHER, new BlockPos(12, -40, 3000))),
+                4);
 
         assertEquals(data, roundTrip(data));
+        JsonElement encoded = MagicData.CODEC.codec().encodeStart(JsonOps.INSTANCE, data).getOrThrow();
+        assertTrue(encoded.getAsJsonObject().has("spell_talents"));
+        assertTrue(encoded.getAsJsonObject().has("bonus_talent_points"));
+        MagicData codecDecoded = MagicData.CODEC.codec().parse(JsonOps.INSTANCE, encoded).getOrThrow();
+        assertEquals(data, codecDecoded);
+        assertEquals(4, codecDecoded.bonusTalentPoints());
     }
 
     @Test
     void emptyDataDecodesToEmptyData() {
         assertEquals(MagicData.EMPTY, roundTrip(MagicData.EMPTY));
+    }
+
+    @Test
+    void legacyTalentsFieldIsIgnoredWhenDecodingSavedData() {
+        JsonObject legacy = new JsonObject();
+        JsonArray learned = new JsonArray();
+        learned.add("tcmagic:first");
+        legacy.add("learned_spells", learned);
+        legacy.addProperty("level", 12);
+        legacy.addProperty("proficiency", 25);
+        JsonArray oldTalents = new JsonArray();
+        oldTalents.add("tcmagic:arcane_awakening");
+        oldTalents.add("tcmagic:potency_1");
+        legacy.add("talents", oldTalents);
+
+        DataResult<MagicData> result = MagicData.CODEC.codec().parse(JsonOps.INSTANCE, legacy);
+        assertTrue(result.isSuccess(), () -> result.error().map(DataResult.Error::message).orElse(""));
+        MagicData decoded = result.getOrThrow();
+        assertEquals(12, decoded.level());
+        assertEquals(25, decoded.proficiency());
+        assertEquals(List.of(TcMagic.id("first")), decoded.learnedSpells());
+        assertEquals(Map.of(), decoded.spellTalents());
+        assertEquals(0, decoded.bonusTalentPoints());
     }
 
     @Test
@@ -56,7 +92,9 @@ class MagicDataTest {
         Identifier a = TcMagic.id("a");
         Identifier b = TcMagic.id("b");
         MagicData learned = MagicData.EMPTY.withLearned(a).withLearned(b)
-                .withSlot(SpellSlot.LEFT, Optional.of(a));
+                .withSlot(SpellSlot.LEFT, Optional.of(a))
+                .withSpellTalents(a, List.of("opt_1"))
+                .withSpellTalents(b, List.of("opt_1", "opt_2"));
 
         assertEquals(Optional.of(a), learned.spellIn(SpellSlot.RIGHT));
         assertEquals(Optional.of(a), learned.spellIn(SpellSlot.LEFT));
@@ -69,6 +107,8 @@ class MagicDataTest {
         assertTrue(forgotten.spellIn(SpellSlot.RIGHT).isEmpty());
         assertTrue(forgotten.spellIn(SpellSlot.HOTBAR_1).isEmpty());
         assertEquals(Optional.of(b), forgotten.spellIn(SpellSlot.HOTBAR_2));
+        assertEquals(List.of(), forgotten.talentsFor(a));
+        assertEquals(List.of("opt_1", "opt_2"), forgotten.talentsFor(b));
     }
 
     private static MagicData roundTrip(MagicData data) {

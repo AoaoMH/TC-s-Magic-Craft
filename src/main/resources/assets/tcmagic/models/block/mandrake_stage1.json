@@ -1,0 +1,150 @@
+{
+  "format_version": "26.1",
+  "credit": "Made with Blockbench",
+  "ambientocclusion": false,
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "0": "tcmagic:block/mandrake",
+    "particle": "tcmagic:block/mandrake"
+  },
+  "elements": [
+    {
+      "name": "leaves_a_stage1",
+      "from": [
+        3,
+        -1,
+        8
+      ],
+      "to": [
+        13,
+        7,
+        8
+      ],
+      "shade": false,
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            5,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            0,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "leaves_b_stage1",
+      "from": [
+        3,
+        -1,
+        8
+      ],
+      "to": [
+        13,
+        7,
+        8
+      ],
+      "shade": false,
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            5,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            0,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "stage0",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "scope": 0,
+      "color": 0,
+      "children": []
+    },
+    {
+      "name": "stage1",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "scope": 0,
+      "color": 0,
+      "children": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "stage2",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "scope": 0,
+      "color": 0,
+      "children": []
+    },
+    {
+      "name": "stage3",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "scope": 0,
+      "color": 0,
+      "children": []
+    }
+  ]
+}

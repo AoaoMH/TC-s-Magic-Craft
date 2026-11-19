@@ -10,7 +10,9 @@ import java.lang.classfile.constantpool.Utf8Entry;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -34,6 +36,43 @@ class ArchitectureTest {
             }
         }
         assertEquals(List.of(), found);
+    }
+
+    @Test
+    void contentPacksDoNotReferenceEachOther() throws IOException {
+        List<CompiledClass> classes = compiledClasses();
+        Set<String> packs = new LinkedHashSet<>();
+        for (CompiledClass compiled : classes) {
+            String pack = contentPackOf(compiled.name());
+            if (pack != null) {
+                packs.add(pack);
+            }
+        }
+        packs.add("wizarding");
+        packs.add("arcana");
+
+        List<String> found = new ArrayList<>();
+        for (CompiledClass compiled : classes) {
+            String ownPack = contentPackOf(compiled.name());
+            if (ownPack == null) {
+                continue;
+            }
+            for (String otherPack : packs) {
+                if (!otherPack.equals(ownPack)) {
+                    found.addAll(compiled.referencesTo(CONTENT + otherPack + "/"));
+                }
+            }
+        }
+        assertEquals(List.of(), found);
+    }
+
+    private static String contentPackOf(String className) {
+        if (!className.startsWith(CONTENT)) {
+            return null;
+        }
+        String rest = className.substring(CONTENT.length());
+        int slash = rest.indexOf('/');
+        return slash > 0 ? rest.substring(0, slash) : null;
     }
 
     private static List<String> violations(String fromPackage, String forbiddenPackage) throws IOException {

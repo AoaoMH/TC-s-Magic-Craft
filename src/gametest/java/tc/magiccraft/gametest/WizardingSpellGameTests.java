@@ -2,6 +2,7 @@ package tc.magiccraft.gametest;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Map;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.animal.armadillo.Armadillo;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -28,15 +30,13 @@ import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import tc.magiccraft.content.wizarding.WizardingItems;
 import tc.magiccraft.content.wizarding.WizardingSpells;
+import tc.magiccraft.core.MagicAttributes;
 import tc.magiccraft.core.MagicEffects;
-import tc.magiccraft.core.MagicItems;
 import tc.magiccraft.core.MagicTags;
 import tc.magiccraft.core.cast.CastResult;
 import tc.magiccraft.core.cast.SpellCasting;
@@ -50,9 +50,19 @@ import tc.magiccraft.core.spell.SpellValues;
 final class WizardingSpellGameTests {
     private static final int FLIGHT_TICKS = 8;
     private static final int LIGHT_UPDATE_TICKS = 3;
-    /** What each spell book is crafted from besides a book, in the order of {@link WizardingSpells#ALL}. */
-    private static final List<Item> BOOK_MATERIALS = List.of(
-            Items.GLOWSTONE_DUST, Items.FEATHER, Items.IRON_SWORD, Items.REDSTONE, Items.SHIELD, Items.STRING);
+    /** What each wizarding spell book is crafted from besides a book. */
+    private static final Map<Identifier, Item> BOOK_MATERIALS = Map.ofEntries(
+            Map.entry(WizardingSpells.LUMOS, Items.GLOWSTONE_DUST),
+            Map.entry(WizardingSpells.WINGARDIUM_LEVIOSA, Items.FEATHER),
+            Map.entry(WizardingSpells.EXPELLIARMUS, Items.IRON_SWORD),
+            Map.entry(WizardingSpells.STUPEFY, Items.REDSTONE),
+            Map.entry(WizardingSpells.PROTEGO, Items.SHIELD),
+            Map.entry(WizardingSpells.ACCIO, Items.STRING),
+            Map.entry(WizardingSpells.INCENDIO, Items.FLINT_AND_STEEL),
+            Map.entry(WizardingSpells.GLACIUS, Items.SNOWBALL),
+            Map.entry(WizardingSpells.BOMBARDA, Items.GUNPOWDER),
+            Map.entry(WizardingSpells.DIFFINDO, Items.SHEARS),
+            Map.entry(WizardingSpells.DEPULSO, Items.PISTON));
 
     private WizardingSpellGameTests() {
     }
@@ -64,7 +74,7 @@ final class WizardingSpellGameTests {
         registerStupefy();
         registerProtego();
         registerAccio();
-        registerBooks();
+        SpellLearningGameTests.registerBookRecipes(BOOK_MATERIALS);
     }
 
     private static void registerLumos() {
@@ -290,12 +300,14 @@ final class WizardingSpellGameTests {
     private static void registerExpelliarmus() {
         TcMagicGameTests.test("expelliarmus/disarms_an_armed_skeleton", helper -> {
             ServerPlayer player = caster(helper, WizardingSpells.EXPELLIARMUS);
+            player.getAttribute(MagicAttributes.CRIT_CHANCE).setBaseValue(0.0);
             Skeleton skeleton = floating(helper, EntityType.SKELETON, 3.5);
             skeleton.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOW));
             aimAt(player, skeleton);
 
             helper.assertValueEqual(SpellCasting.cast(player, WizardingSpells.EXPELLIARMUS), CastResult.SUCCESS, "instant cast");
 
+            helper.assertValueEqual(skeleton.getMaxHealth() - skeleton.getHealth(), 5.0F, "base 5 damage on hit");
             helper.assertTrue(skeleton.getMainHandItem().isEmpty(), "the skeleton is disarmed instantaneously");
             List<ItemEntity> drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class, skeleton.getBoundingBox().inflate(4.0), drop -> drop.getItem().is(Items.BOW));
             helper.assertValueEqual(drops.size(), 1, "bows dropped near the skeleton");
@@ -303,6 +315,7 @@ final class WizardingSpellGameTests {
         });
         TcMagicGameTests.test("expelliarmus/empty_handed_target_still_starts_the_cooldown", helper -> {
             ServerPlayer player = caster(helper, WizardingSpells.EXPELLIARMUS);
+            player.getAttribute(MagicAttributes.CRIT_CHANCE).setBaseValue(0.0);
             Skeleton skeleton = floating(helper, EntityType.SKELETON, 3.5);
             aimAt(player, skeleton);
 
@@ -310,17 +323,21 @@ final class WizardingSpellGameTests {
 
             List<ItemEntity> drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class, skeleton.getBoundingBox().inflate(4.0));
             helper.assertValueEqual(drops.size(), 0, "items dropped near the skeleton");
+            helper.assertValueEqual(skeleton.getMaxHealth() - skeleton.getHealth(), 5.0F, "empty-handed target takes 5 damage");
+            helper.assertTrue(skeleton.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "empty-handed target staggers with slowness");
             helper.assertValueEqual(CastingGameTests.cooldown(player, WizardingSpells.EXPELLIARMUS) > 0, true, "cooldown is running");
             helper.succeed();
         });
         TcMagicGameTests.test("expelliarmus/immune_creatures_keep_their_item", helper -> {
             ServerPlayer player = caster(helper, WizardingSpells.EXPELLIARMUS);
+            player.getAttribute(MagicAttributes.CRIT_CHANCE).setBaseValue(0.0);
             Armadillo armadillo = floating(helper, EntityType.ARMADILLO, 3.5);
             armadillo.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
             aimAt(player, armadillo);
 
             SpellCasting.cast(player, WizardingSpells.EXPELLIARMUS);
 
+            helper.assertValueEqual(armadillo.getMaxHealth() - armadillo.getHealth(), 5.0F, "control-immune target still takes 5 damage");
             helper.assertTrue(armadillo.getMainHandItem().is(Items.STICK), "the armadillo still holds its stick");
             helper.succeed();
         });
@@ -341,9 +358,13 @@ final class WizardingSpellGameTests {
         TcMagicGameTests.test("stupefy/stunned_zombie_stays_put_until_it_wears_off", helper -> {
             floor(helper);
             ServerPlayer player = caster(helper, WizardingSpells.STUPEFY);
+            player.getAttribute(MagicAttributes.CRIT_CHANCE).setBaseValue(0.0);
             player.snapTo(player.getX() - 5.0, player.getY(), player.getZ());
             Zombie stunned = helper.spawn(EntityType.ZOMBIE, new Vec3(-1.5, 0, 0.5));
+            stunned.getAttribute(Attributes.ARMOR).setBaseValue(0.0);
+            helper.setBlock(new BlockPos(-2, 3, 0), Blocks.STONE);
             Zombie free = helper.spawn(EntityType.ZOMBIE, new Vec3(-1.5, 0, 4.5));
+            helper.setBlock(new BlockPos(-2, 3, 4), Blocks.STONE);
             stunned.setTarget(helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4.5, 0, 0.5)));
             free.setTarget(helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4.5, 0, 4.5)));
             Vec3 freeStart = free.position();
@@ -353,6 +374,7 @@ final class WizardingSpellGameTests {
             SpellCasting.cast(player, WizardingSpells.STUPEFY);
 
             helper.runAfterDelay(FLIGHT_TICKS, () -> {
+                helper.assertValueEqual(stunned.getMaxHealth() - stunned.getHealth(), 4.0F, "stupefy deals 4 base damage");
                 helper.assertTrue(stunned.hasEffect(MagicEffects.STUNNED), "the zombie is stunned");
                 helper.assertValueEqual(stunned.getAttributeValue(Attributes.MOVEMENT_SPEED), 0.0, "movement speed while stunned");
                 helper.assertValueEqual(stunned.getAttributeValue(Attributes.JUMP_STRENGTH), 0.0, "jump strength while stunned");
@@ -479,9 +501,14 @@ final class WizardingSpellGameTests {
             TestPlayers.makeVulnerable(shielded);
             SpellCasting.pressUse(shielded);
 
-            shielded.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(attacker), 4.0F);
+            shielded.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(attacker), 6.0F);
+            helper.assertValueEqual(shielded.getMaxHealth() - shielded.getHealth(), 3.0F, "protego halves melee damage (6 -> 3)");
 
-            helper.assertTrue(shielded.getHealth() < shielded.getMaxHealth(), "the shielded player was hurt by a melee hit");
+            shielded.setHealth(shielded.getMaxHealth());
+            shielded.invulnerableTime = 0;
+            shielded.hurtServer(helper.getLevel(), helper.getLevel().damageSources().explosion(null, null), 8.0F);
+            helper.assertValueEqual(shielded.getMaxHealth() - shielded.getHealth(), 4.0F, "protego halves explosion damage (8 -> 4)");
+            SpellCasting.releaseUse(shielded);
             helper.succeed();
         });
         TcMagicGameTests.test("protego/drops_on_release_with_short_cooldown", helper -> {
@@ -494,7 +521,7 @@ final class WizardingSpellGameTests {
 
             SpellCasting.releaseUse(player);
             helper.assertFalse(player.hasEffect(MagicEffects.SHIELDED), "shield drops immediately when released");
-            helper.assertValueEqual(CastingGameTests.cooldown(player, WizardingSpells.PROTEGO), (long) values.cooldownTicks(), "2s cooldown starts on release");
+            helper.assertValueEqual(CastingGameTests.cooldown(player, WizardingSpells.PROTEGO), (long) values.cooldownTicks(), "3s cooldown starts on release");
             helper.succeed();
         });
     }
@@ -506,6 +533,9 @@ final class WizardingSpellGameTests {
             ItemEntity ahead = helper.spawnItem(Items.DIAMOND, new Vec3(6.5, 0, 0.5));
             ItemEntity offLine = helper.spawnItem(Items.EMERALD, new Vec3(5.5, 0, 2.0));
             ItemEntity behind = helper.spawnItem(Items.GOLD_INGOT, new Vec3(-3.5, 0, 0.5));
+            Vec3 orbPos = helper.absoluteVec(new Vec3(7.0, 0.5, -0.5));
+            ExperienceOrb orb = new ExperienceOrb(helper.getLevel(), orbPos.x, orbPos.y, orbPos.z, 5);
+            helper.getLevel().addFreshEntity(orb);
             Vec3 behindStart = behind.position();
             aimAt(player, ahead);
 
@@ -514,31 +544,36 @@ final class WizardingSpellGameTests {
             helper.succeedWhen(() -> {
                 helper.assertTrue(ahead.distanceTo(player) < 1.5, "the item ahead reaches the caster, it is " + ahead.distanceTo(player) + " away");
                 helper.assertTrue(offLine.distanceTo(player) < 2.5, "the item beside the line of sight comes too, it is " + offLine.distanceTo(player) + " away");
+                helper.assertTrue(orb.isRemoved() || orb.distanceTo(player) < 2.0, "base accio pulls XP orb toward caster");
                 helper.assertTrue(behind.position().distanceTo(behindStart) < 0.05, "the item behind the caster stays where it is");
             });
         });
-        TcMagicGameTests.test("accio/leaves_creatures_alone", helper -> {
+        TcMagicGameTests.test("accio/pulls_targeted_creature_to_front_and_ignores_immune", helper -> {
+            floor(helper);
             ServerPlayer player = caster(helper, WizardingSpells.ACCIO);
-            Pig pig = floating(helper, EntityType.PIG, 4.5);
-            aimAt(player, pig);
+            Skeleton skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new Vec3(12.5, 0, 0.5));
+            ItemEntity nearbyItem = helper.spawnItem(Items.DIAMOND, new Vec3(6.5, 0, 1.5));
+            Vec3 itemStart = nearbyItem.position();
+            aimAt(player, skeleton);
 
-            SpellCasting.cast(player, WizardingSpells.ACCIO);
+            helper.assertValueEqual(SpellCasting.cast(player, WizardingSpells.ACCIO), CastResult.SUCCESS, "pull skeleton cast");
+            helper.assertTrue(nearbyItem.position().distanceTo(itemStart) < 0.05, "targeting creature does not pull items");
 
-            helper.assertValueEqual(pig.getDeltaMovement(), Vec3.ZERO, "motion of the pig");
-            helper.succeed();
+            ServerPlayer bossCaster = caster(helper, WizardingSpells.ACCIO);
+            bossCaster.snapTo(helper.absoluteVec(new Vec3(0.5, 0, -4.5)));
+            WitherBoss wither = helper.spawnWithNoFreeWill(EntityType.WITHER, new Vec3(8.5, 0, -4.5));
+            wither.setNoAi(true);
+            aimAt(bossCaster, wither);
+            SpellCasting.cast(bossCaster, WizardingSpells.ACCIO);
+            helper.assertValueEqual(wither.getDeltaMovement(), Vec3.ZERO, "control-immune wither is not pulled");
+            wither.discard();
+
+            helper.runAfterDelay(15, () -> {
+                double dist = skeleton.position().subtract(player.position()).horizontalDistance();
+                helper.assertTrue(dist >= 2.0 && dist <= 4.0, "skeleton pulled to ~3 blocks in front of caster: " + dist);
+                helper.succeed();
+            });
         });
-    }
-
-    private static void registerBooks() {
-        WizardingSpells.ALL.forEach(spell -> TcMagicGameTests.test("recipe/spell_book_" + spell.getPath(), helper -> {
-            ItemStack material = new ItemStack(BOOK_MATERIALS.get(WizardingSpells.ALL.indexOf(spell)));
-            CraftingInput input = CraftingInput.of(2, 1, List.of(new ItemStack(Items.BOOK), material));
-            Optional<ItemStack> crafted = helper.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
-                    .map(recipe -> recipe.value().assemble(input));
-
-            helper.assertTrue(crafted.isPresent() && ItemStack.matches(crafted.get(), MagicItems.spellBook(spell)), "crafting result is the book of " + spell + ": " + crafted);
-            helper.succeed();
-        }));
     }
 
     /** A player at the test origin who knows the spell and holds something that counts as a wand. */
@@ -549,7 +584,7 @@ final class WizardingSpellGameTests {
     /** A caster holding a real wand, so that its lit state can be observed. */
     private static ServerPlayer lumosCaster(GameTestHelper helper) {
         ServerPlayer player = caster(helper, WizardingSpells.LUMOS);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(WizardingItems.HOLLY_WAND.get()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(WizardingItems.NOVICE_WAND.get()));
         return player;
     }
 

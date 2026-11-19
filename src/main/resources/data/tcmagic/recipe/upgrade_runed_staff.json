@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:apprentice_staff",
+  "addition": "tcmagic:runed_staff_blank",
+  "result": {
+    "id": "tcmagic:runed_staff"
+  }
+}

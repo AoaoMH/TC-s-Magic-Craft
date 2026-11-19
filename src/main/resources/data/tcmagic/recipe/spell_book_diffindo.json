@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:shears"
+  ],
+  "result": {
+    "id": "tcmagic:spell_book",
+    "components": {
+      "tcmagic:spell": "tcmagic:diffindo"
+    }
+  }
+}

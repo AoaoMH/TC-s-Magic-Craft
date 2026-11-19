@@ -40,12 +40,15 @@ import tc.magiccraft.core.network.SpellVisualPayload;
 public final class WandCastAnimator {
     private static final long FLICK_DURATION_MS = 320L;
     private static final long LIFT_DURATION_MS = 420L;
-    private static final long BOLT_BEAM_DURATION_MS = 195L;
-    private static final long RAY_BEAM_DURATION_MS = 230L;
-    private static final long LEVITATE_SHOT_DURATION_MS = 220L;
+    private static final long BEAM_TRAVEL_MS = 50L;
+    private static final long BOLT_BEAM_DURATION_MS = 450L;
+    private static final long RAY_BEAM_DURATION_MS = 500L;
+    private static final long BEAM_CORE_MS = 150L;
+    private static final long LEVITATE_SHOT_DURATION_MS = 500L;
     private static final long DEFLECT_FLASH_MS = 280L;
-    private static final long PROJECTILE_TRAIL_WINDOW_MS = 220L;
-    private static final long PROJECTILE_FADEOUT_MS = 180L;
+    private static final long PROJECTILE_TRAIL_WINDOW_MS = 700L;
+    private static final long PROJECTILE_FADEOUT_MS = 450L;
+    private static final int PROJECTILE_MAX_SAMPLES = 48;
     private static final long WISP_HEARTBEAT_TIMEOUT_MS = 4500L;
     private static final float STUNNED_HEAD_PITCH = 28.0F;
     private static final Identifier LUMOS_ID = TcMagic.id("lumos");
@@ -72,7 +75,9 @@ public final class WandCastAnimator {
             Vec3 end,
             int color,
             long startMillis,
+            long travelMillis,
             long durationMillis,
+            long coreMillis,
             float baseWidth,
             long seed,
             boolean impactBurst) {
@@ -152,7 +157,8 @@ public final class WandCastAnimator {
                 if (caster != null) {
                     Vec3 tip = wandTipWorldPos(mc, caster, 1.0F);
                     Vec3 end = payload.targetPos();
-                    BEAMS.add(new BeamEffect(tip, end, payload.color(), now, BOLT_BEAM_DURATION_MS, 0.055F, nextSeed(now), true));
+                    long durationMs = beamDurationMs(BOLT_BEAM_DURATION_MS, ClientConfig.trailLingerScale());
+                    BEAMS.add(new BeamEffect(tip, end, payload.color(), now, BEAM_TRAVEL_MS, durationMs, beamCoreMs(ClientConfig.trailLingerScale()), 0.055F, nextSeed(now), true));
                     spawnImpactSparks(mc, end, payload.color(), 7);
                 }
             }
@@ -162,7 +168,8 @@ public final class WandCastAnimator {
                 if (caster != null) {
                     Vec3 tip = wandTipWorldPos(mc, caster, 1.0F);
                     Vec3 end = payload.targetPos();
-                    BEAMS.add(new BeamEffect(tip, end, payload.color(), now, RAY_BEAM_DURATION_MS, 0.075F, nextSeed(now), true));
+                    long durationMs = beamDurationMs(RAY_BEAM_DURATION_MS, ClientConfig.trailLingerScale());
+                    BEAMS.add(new BeamEffect(tip, end, payload.color(), now, BEAM_TRAVEL_MS, durationMs, beamCoreMs(ClientConfig.trailLingerScale()), 0.075F, nextSeed(now), true));
                     spawnImpactSparks(mc, end, payload.color(), 10);
                 }
             }
@@ -181,7 +188,8 @@ public final class WandCastAnimator {
                 motion.color = payload.color();
                 if (caster != null) {
                     Vec3 tip = wandTipWorldPos(mc, caster, 1.0F);
-                    BEAMS.add(new BeamEffect(tip, payload.targetPos(), payload.color(), now, LEVITATE_SHOT_DURATION_MS, 0.070F, nextSeed(now), true));
+                    long durationMs = beamDurationMs(LEVITATE_SHOT_DURATION_MS, ClientConfig.trailLingerScale());
+                    BEAMS.add(new BeamEffect(tip, payload.targetPos(), payload.color(), now, BEAM_TRAVEL_MS, durationMs, beamCoreMs(ClientConfig.trailLingerScale()), 0.070F, nextSeed(now), true));
                     spawnImpactSparks(mc, payload.targetPos(), payload.color(), 8);
                 }
             }
@@ -227,6 +235,66 @@ public final class WandCastAnimator {
                 }
             }
             case WISP_END -> WISP_VISUALS.remove(payload.casterId());
+            case CRIT_HIT -> {
+                Vec3 hit = payload.targetPos();
+                spawnImpactSparks(mc, hit, payload.color(), 14);
+                for (int i = 0; i < 10; i++) {
+                    double vx = (mc.level.getRandom().nextDouble() - 0.5) * 0.35;
+                    double vy = mc.level.getRandom().nextDouble() * 0.3;
+                    double vz = (mc.level.getRandom().nextDouble() - 0.5) * 0.35;
+                    mc.level.addParticle(ParticleTypes.CRIT, hit.x, hit.y, hit.z, vx, vy, vz);
+                }
+            }
+            case CHAIN_ARC -> {
+                Entity primary = mc.level.getEntity(payload.targetId());
+                Vec3 start = primary != null ? primary.getBoundingBox().getCenter()
+                        : (caster != null ? wandTipWorldPos(mc, caster, 1.0F) : payload.targetPos());
+                Vec3 end = payload.targetPos();
+                long durationMs = beamDurationMs(BOLT_BEAM_DURATION_MS, ClientConfig.trailLingerScale());
+                BEAMS.add(new BeamEffect(start, end, payload.color(), now, BEAM_TRAVEL_MS, durationMs, beamCoreMs(ClientConfig.trailLingerScale()), 0.050F, nextSeed(now), true));
+                spawnImpactSparks(mc, end, payload.color(), 7);
+            }
+            case WEAK_HIT -> {
+                Vec3 hit = payload.targetPos();
+                spawnImpactSparks(mc, hit, 0xFFE66D, 14);
+                for (int i = 0; i < 12; i++) {
+                    double vx = (mc.level.getRandom().nextDouble() - 0.5) * 0.42;
+                    double vy = mc.level.getRandom().nextDouble() * 0.34;
+                    double vz = (mc.level.getRandom().nextDouble() - 0.5) * 0.42;
+                    mc.level.addParticle(ParticleTypes.ENCHANTED_HIT, hit.x, hit.y, hit.z, vx, vy, vz);
+                }
+            }
+            case RESIST_HIT -> {
+                Vec3 hit = payload.targetPos();
+                DustParticleOptions muted = new DustParticleOptions(0x525760, 0.75F);
+                for (int i = 0; i < 8; i++) {
+                    double ox = (mc.level.getRandom().nextDouble() - 0.5) * 0.35;
+                    double oy = (mc.level.getRandom().nextDouble() - 0.5) * 0.25;
+                    double oz = (mc.level.getRandom().nextDouble() - 0.5) * 0.35;
+                    mc.level.addParticle(muted, hit.x + ox, hit.y + oy, hit.z + oz, 0.0, -0.02, 0.0);
+                }
+                for (int i = 0; i < 6; i++) {
+                    double vx = (mc.level.getRandom().nextDouble() - 0.5) * 0.06;
+                    double vz = (mc.level.getRandom().nextDouble() - 0.5) * 0.06;
+                    mc.level.addParticle(ParticleTypes.SMOKE, hit.x, hit.y, hit.z, vx, -0.03, vz);
+                }
+            }
+            case OMEN -> {
+                Vec3 center = payload.targetPos();
+                DustParticleOptions omenDust = new DustParticleOptions(payload.color(), 1.15F);
+                for (int i = 0; i < 18; i++) {
+                    double angle = (Math.PI * 2.0 * i) / 18.0;
+                    double px = center.x + Math.cos(angle) * 0.9;
+                    double pz = center.z + Math.sin(angle) * 0.9;
+                    mc.level.addParticle(omenDust, px, center.y + 0.15, pz, 0.0, 0.06, 0.0);
+                }
+                for (int i = 0; i < 10; i++) {
+                    double ox = (mc.level.getRandom().nextDouble() - 0.5) * 1.2;
+                    double oz = (mc.level.getRandom().nextDouble() - 0.5) * 1.2;
+                    mc.level.addParticle(ParticleTypes.WITCH, center.x + ox, center.y + 0.1, center.z + oz, 0.0, 0.08, 0.0);
+                    mc.level.addParticle(ParticleTypes.PORTAL, center.x + ox, center.y + 0.4, center.z + oz, 0.0, 0.12, 0.0);
+                }
+            }
         }
     }
 
@@ -240,6 +308,10 @@ public final class WandCastAnimator {
         for (BoltTrail trail : BOLT_TRAILS.values()) {
             trail.active = false;
         }
+        double lingerScale = ClientConfig.trailLingerScale();
+        long windowMs = projectileWindowMs(lingerScale);
+        int maxSamples = projectileMaxSamples(lingerScale);
+        long fadeoutMs = projectileFadeoutMs(lingerScale);
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (entity instanceof SpellBolt bolt) {
                 BoltTrail trail = BOLT_TRAILS.get(bolt.getId());
@@ -253,7 +325,7 @@ public final class WandCastAnimator {
                 trail.active = true;
                 trail.lastSeenMillis = now;
                 trail.samples.addLast(new TrailSample(bolt.position(), now));
-                while (trail.samples.size() > 16 || (!trail.samples.isEmpty() && now - trail.samples.peekFirst().millis() > PROJECTILE_TRAIL_WINDOW_MS)) {
+                while (trail.samples.size() > maxSamples || (!trail.samples.isEmpty() && now - trail.samples.peekFirst().millis() > windowMs)) {
                     if (trail.samples.size() <= 2) {
                         break;
                     }
@@ -261,7 +333,7 @@ public final class WandCastAnimator {
                 }
             }
         }
-        BOLT_TRAILS.entrySet().removeIf(entry -> !entry.getValue().active && now - entry.getValue().lastSeenMillis > PROJECTILE_FADEOUT_MS);
+        BOLT_TRAILS.entrySet().removeIf(entry -> !entry.getValue().active && now - entry.getValue().lastSeenMillis > fadeoutMs);
 
         Iterator<Map.Entry<Integer, StunVisual>> stunIt = STUN_VISUALS.entrySet().iterator();
         while (stunIt.hasNext()) {
@@ -406,6 +478,38 @@ public final class WandCastAnimator {
 
     public static List<WispVisual> snapshotWisps() {
         return List.copyOf(WISP_VISUALS.values());
+    }
+
+    static long beamDurationMs(long baseDurationMs, double lingerScale) {
+        return Math.max(BEAM_TRAVEL_MS + 1L, Math.round(baseDurationMs * lingerScale));
+    }
+
+    static long beamCoreMs(double lingerScale) {
+        return Math.max(1L, Math.round(BEAM_CORE_MS * lingerScale));
+    }
+
+    static long boltBeamDurationMs(double lingerScale) {
+        return beamDurationMs(BOLT_BEAM_DURATION_MS, lingerScale);
+    }
+
+    static long rayBeamDurationMs(double lingerScale) {
+        return beamDurationMs(RAY_BEAM_DURATION_MS, lingerScale);
+    }
+
+    static long beamTravelMs() {
+        return BEAM_TRAVEL_MS;
+    }
+
+    static long projectileWindowMs(double lingerScale) {
+        return Math.max(50L, Math.round(PROJECTILE_TRAIL_WINDOW_MS * lingerScale));
+    }
+
+    static long projectileFadeoutMs(double lingerScale) {
+        return Math.max(50L, Math.round(PROJECTILE_FADEOUT_MS * lingerScale));
+    }
+
+    static int projectileMaxSamples(double lingerScale) {
+        return (int) Math.max(PROJECTILE_MAX_SAMPLES, Math.round(PROJECTILE_MAX_SAMPLES * lingerScale));
     }
 
     public static void reset() {
@@ -562,15 +666,8 @@ public final class WandCastAnimator {
     }
 
     public static Vec3 wandTipWorldPos(Minecraft mc, Entity entity, float partialTick) {
-        Vec3 look = entity.getViewVector(partialTick).normalize();
-        float yawRad = (entity.getViewYRot(partialTick) + 90.0F) * Mth.DEG_TO_RAD;
-        Vec3 right = new Vec3(-Math.sin(yawRad), 0.0, Math.cos(yawRad));
-        Vec3 up = right.cross(look).normalize();
-        Vec3 eye = entity.getEyePosition(partialTick);
-        if (entity == mc.player && mc.options.getCameraType().isFirstPerson()) {
-            return eye.add(look.scale(0.68)).add(right.scale(0.28)).add(up.scale(-0.10));
-        }
-        return eye.add(0.0, -0.18, 0.0).add(look.scale(0.92)).add(right.scale(0.28));
+        boolean firstPerson = entity == mc.player && mc.options.getCameraType().isFirstPerson();
+        return WandTipOffsets.resolveWorldPos(entity, partialTick, firstPerson, true);
     }
 
     private static void spawnImpactSparks(Minecraft mc, Vec3 end, int color, int count) {

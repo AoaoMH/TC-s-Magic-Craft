@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:runed_staff",
+  "addition": "minecraft:lightning_rod",
+  "result": {
+    "id": "tcmagic:runed_staff",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:thunderbird_tail_feather"
+    }
+  }
+}

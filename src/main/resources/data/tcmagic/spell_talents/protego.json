@@ -1,0 +1,173 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_2",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "reflect",
+          "perk": "tcmagic:protego/reflect",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:chain_bounce"
+        },
+        {
+          "id": "bulwark",
+          "perk": "tcmagic:protego/bulwark",
+          "icon": "tcmagic:defense"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.5
+            }
+          ]
+        },
+        {
+          "id": "ward_speed",
+          "perk": "tcmagic:protego/ward_speed",
+          "icon": "tcmagic:mobility"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_5",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "sanctuary",
+          "perk": "tcmagic:protego/sanctuary",
+          "tags": [
+            "tcmagic:utility"
+          ],
+          "icon": "tcmagic:ally_share"
+        },
+        {
+          "id": "repulse",
+          "perk": "tcmagic:protego/repulse",
+          "tags": [
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:knockback"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_7",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.5
+            }
+          ]
+        },
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_8",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "lingering_ward",
+          "perk": "tcmagic:protego/lingering_ward",
+          "icon": "tcmagic:utility"
+        },
+        {
+          "id": "absorbing_ward",
+          "perk": "tcmagic:protego/absorbing_ward",
+          "icon": "tcmagic:shield_absorb"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "perfect_parry",
+          "perk": "tcmagic:protego/perfect_parry",
+          "tags": [
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:stun"
+        },
+        {
+          "id": "omni_ward",
+          "perk": "tcmagic:protego/omni_ward",
+          "icon": "tcmagic:auto_trigger"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:prospector_staff",
+  "addition": "minecraft:leather",
+  "result": {
+    "id": "tcmagic:prospector_staff",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:dragon_heartstring"
+    }
+  }
+}

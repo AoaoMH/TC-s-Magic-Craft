@@ -1,0 +1,179 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "power_1",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 0.4
+            }
+          ]
+        },
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_2",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "split",
+          "perk": "tcmagic:arcane_missiles/split",
+          "icon": "tcmagic:split_multi"
+        },
+        {
+          "id": "focus",
+          "perk": "tcmagic:arcane_missiles/focus",
+          "icon": "tcmagic:vulnerable_mark"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "interval_4",
+          "stats": [
+            {
+              "stat": "tcmagic:fire_interval",
+              "multiply": -0.15
+            }
+          ]
+        },
+        {
+          "id": "power_4",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_5",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "arcane_charge",
+          "perk": "tcmagic:arcane_missiles/arcane_charge",
+          "tags": [
+            "tcmagic:utility"
+          ],
+          "icon": "tcmagic:arcane"
+        },
+        {
+          "id": "concussive_bolt",
+          "perk": "tcmagic:arcane_missiles/concussive_bolt",
+          "tags": [
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:knockback"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_7",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_8",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "interval_9",
+          "stats": [
+            {
+              "stat": "tcmagic:fire_interval",
+              "multiply": -0.2
+            }
+          ]
+        },
+        {
+          "id": "duration_9",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "barrage",
+          "perk": "tcmagic:arcane_missiles/barrage",
+          "icon": "tcmagic:area_spread"
+        },
+        {
+          "id": "torrent",
+          "perk": "tcmagic:arcane_missiles/torrent",
+          "icon": "tcmagic:chain_bounce"
+        }
+      ]
+    }
+  ]
+}

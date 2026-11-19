@@ -1,13 +1,13 @@
 package tc.magiccraft.gametest;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
-import tc.magiccraft.TcMagic;
 import tc.magiccraft.core.player.MagicData;
 import tc.magiccraft.core.player.SpellSelection;
 import tc.magiccraft.core.player.SpellSlot;
@@ -86,12 +86,13 @@ final class PlayerDataGameTests {
         return MagicData.update(player, data -> data
                 .withLearned(TestSpells.SELF_A)
                 .withLearned(TestSpells.SELF_B)
+                .withLearned(TestSpells.CHANNEL)
                 .withSelected(Optional.of(TestSpells.SELF_B))
                 .withSlot(SpellSlot.LEFT, Optional.of(TestSpells.SELF_A))
                 .withSlot(SpellSlot.HOTBAR_5, Optional.of(TestSpells.SELF_B))
                 .withCooldown(TestSpells.SELF_A, now + 6000, now)
                 .withProgress(5, 42)
-                .withTalents(List.of(TcMagic.id("arcane_awakening"), TcMagic.id("potency_1")))
+                .withSpellTalents(Map.of(TestSpells.CHANNEL, List.of("duration_1", "duration_2")))
                 .withLightPos(Optional.of(lightPos)));
     }
 }

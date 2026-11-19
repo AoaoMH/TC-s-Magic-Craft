@@ -1,0 +1,258 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "tcmagic:wand_core",
+    "cases": [
+      {
+        "when": "tcmagic:phoenix_feather",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 13120046
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16755242
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 13120046
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16755242
+              }
+            ]
+          }
+        }
+      },
+      {
+        "when": "tcmagic:unicorn_hair",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 14278376
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 8186111
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 14278376
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 8186111
+              }
+            ]
+          }
+        }
+      },
+      {
+        "when": "tcmagic:dragon_heartstring",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 7028640
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 13982975
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 7028640
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 13982975
+              }
+            ]
+          }
+        }
+      },
+      {
+        "when": "tcmagic:thestral_tail_hair",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 10266552
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 14871807
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 10266552
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 14871807
+              }
+            ]
+          }
+        }
+      },
+      {
+        "when": "tcmagic:thunderbird_tail_feather",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 13933351
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16769902
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 13933351
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16769902
+              }
+            ]
+          }
+        }
+      },
+      {
+        "when": "tcmagic:troll_whisker",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "tcmagic:lit",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 8018994
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 13212494
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tcmagic:item/frostwhisper_staff_lit",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": 8018994
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 13212494
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "tcmagic:lit",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "tcmagic:item/frostwhisper_staff",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": 9080728
+          },
+          {
+            "type": "minecraft:constant",
+            "value": 10478335
+          }
+        ]
+      },
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "tcmagic:item/frostwhisper_staff_lit",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": 9080728
+          },
+          {
+            "type": "minecraft:constant",
+            "value": 10478335
+          }
+        ]
+      }
+    }
+  }
+}

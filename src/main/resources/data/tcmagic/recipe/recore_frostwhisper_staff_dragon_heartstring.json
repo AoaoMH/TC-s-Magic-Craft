@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:frostwhisper_staff",
+  "addition": "minecraft:leather",
+  "result": {
+    "id": "tcmagic:frostwhisper_staff",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:dragon_heartstring"
+    }
+  }
+}

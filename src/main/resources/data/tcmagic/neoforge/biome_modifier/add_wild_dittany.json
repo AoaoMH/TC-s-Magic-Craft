@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:cherry_grove",
+    "minecraft:birch_forest"
+  ],
+  "features": [
+    "tcmagic:wild_dittany"
+  ],
+  "step": "vegetal_decoration"
+}

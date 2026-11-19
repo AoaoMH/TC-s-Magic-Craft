@@ -1,0 +1,197 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.6
+            }
+          ]
+        },
+        {
+          "id": "range_1",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_2",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "water_jet",
+          "perk": "tcmagic:aguamenti/water_jet",
+          "tags": [
+            "tcmagic:combat",
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:knockback"
+        },
+        {
+          "id": "irrigate",
+          "stats": [
+            {
+              "stat": "tcmagic:wet_radius",
+              "add": 3.0
+            }
+          ],
+          "perk": "tcmagic:aguamenti/irrigate",
+          "tags": [
+            "tcmagic:nature"
+          ],
+          "icon": "tcmagic:nature"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_4",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_5",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "fire_brigade",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 3.0
+            }
+          ],
+          "perk": "tcmagic:aguamenti/fire_brigade",
+          "tags": [
+            "tcmagic:defense"
+          ],
+          "icon": "tcmagic:defense"
+        },
+        {
+          "id": "siphon",
+          "perk": "tcmagic:aguamenti/siphon",
+          "icon": "tcmagic:drain"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_7",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        },
+        {
+          "id": "wet_radius_7",
+          "stats": [
+            {
+              "stat": "tcmagic:wet_radius",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_8",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "nether_water",
+          "perk": "tcmagic:aguamenti/nether_water",
+          "icon": "tcmagic:water"
+        },
+        {
+          "id": "cooldown_9",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "rainmaker",
+          "perk": "tcmagic:aguamenti/rainmaker",
+          "tags": [
+            "tcmagic:nature"
+          ],
+          "icon": "tcmagic:area_spread"
+        },
+        {
+          "id": "water_prison",
+          "perk": "tcmagic:aguamenti/water_prison",
+          "tags": [
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:root"
+        }
+      ]
+    }
+  ]
+}

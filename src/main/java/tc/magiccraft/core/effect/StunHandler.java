@@ -1,10 +1,14 @@
 package tc.magiccraft.core.effect;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -23,11 +27,30 @@ import tc.magiccraft.core.network.SpellVisualPayload;
 
 /** The part of being stunned that attribute modifiers cannot express: no attacking, no targeting. */
 @EventBusSubscriber(modid = TcMagic.MODID)
-final class StunHandler {
+public final class StunHandler {
+    /** Transient mark applied by spells/talents that suppress attacks without locking camera pose. */
+    public static final Identifier MARK_NO_ATTACK = TcMagic.id("no_attack");
     private static final float STUNNED_HEAD_PITCH = 28.0F;
     private static final Map<UUID, float[]> LOCKED_ROTATIONS = new ConcurrentHashMap<>();
+    private static final List<Consumer<LivingEntity>> RELEASE_HANDLERS = new CopyOnWriteArrayList<>();
 
     private StunHandler() {
+    }
+
+    public static void registerReleaseHandler(Consumer<LivingEntity> handler) {
+        RELEASE_HANDLERS.add(handler);
+    }
+
+    public static void preventAttacks(LivingEntity entity, int durationTicks, @org.jspecify.annotations.Nullable LivingEntity caster) {
+        SpellMarks.apply(entity, MARK_NO_ATTACK, durationTicks, 1.0, caster);
+        if (entity instanceof Mob mob) {
+            mob.setTarget(null);
+            mob.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
+        }
+    }
+
+    private static boolean isAttackBlocked(LivingEntity entity) {
+        return entity.hasEffect(MagicEffects.STUNNED) || SpellMarks.get(entity, MARK_NO_ATTACK).isPresent();
     }
 
     @SubscribeEvent
@@ -68,9 +91,14 @@ final class StunHandler {
 
     @SubscribeEvent
     static void onEntityTickPre(EntityTickEvent.Pre event) {
-        if (event.getEntity() instanceof Mob mob && !mob.level().isClientSide() && mob.hasEffect(MagicEffects.STUNNED)) {
-            clearMobAi(mob);
-            LOCKED_ROTATIONS.computeIfAbsent(mob.getUUID(), ignored -> new float[]{mob.getYRot(), mob.yHeadRot, mob.yBodyRot});
+        if (event.getEntity() instanceof Mob mob && !mob.level().isClientSide()) {
+            if (mob.hasEffect(MagicEffects.STUNNED)) {
+                clearMobAi(mob);
+                LOCKED_ROTATIONS.computeIfAbsent(mob.getUUID(), ignored -> new float[]{mob.getYRot(), mob.yHeadRot, mob.yBodyRot});
+            } else if (SpellMarks.get(mob, MARK_NO_ATTACK).isPresent()) {
+                mob.setTarget(null);
+                mob.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
+            }
         }
     }
 
@@ -101,7 +129,7 @@ final class StunHandler {
 
     @SubscribeEvent
     static void onChangeTarget(LivingChangeTargetEvent event) {
-        if (event.getNewAboutToBeSetTarget() != null && event.getEntity().hasEffect(MagicEffects.STUNNED)) {
+        if (event.getNewAboutToBeSetTarget() != null && isAttackBlocked(event.getEntity())) {
             event.setNewAboutToBeSetTarget(null);
         }
     }
@@ -109,14 +137,14 @@ final class StunHandler {
     /** Melee only: an arrow shot before the stun still lands. */
     @SubscribeEvent
     static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        if (event.getSource().isDirect() && event.getSource().getEntity() instanceof LivingEntity attacker && attacker.hasEffect(MagicEffects.STUNNED)) {
+        if (event.getSource().isDirect() && event.getSource().getEntity() instanceof LivingEntity attacker && isAttackBlocked(attacker)) {
             event.setCanceled(true);
         }
     }
 
     @SubscribeEvent
     static void onPlayerAttack(AttackEntityEvent event) {
-        if (event.getEntity().hasEffect(MagicEffects.STUNNED)) {
+        if (isAttackBlocked(event.getEntity())) {
             event.setCanceled(true);
         }
     }
@@ -148,6 +176,9 @@ final class StunHandler {
         if (entity.level() instanceof ServerLevel level) {
             SpellVisualPayload.broadcastNearby(level, entity.position(), -1,
                     SpellVisualPayload.Kind.STUN_END, entity.getId(), entity.position(), 0xFFD166);
+        }
+        for (Consumer<LivingEntity> handler : RELEASE_HANDLERS) {
+            handler.accept(entity);
         }
     }
 }

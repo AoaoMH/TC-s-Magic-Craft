@@ -7,6 +7,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import tc.magiccraft.TcMagic;
+import tc.magiccraft.core.effect.SpellMarks;
 
 public final class MagicAttachments {
     private static final DeferredRegister<AttachmentType<?>> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, TcMagic.MODID);
@@ -18,6 +19,10 @@ public final class MagicAttachments {
                     .copyOnDeath()
                     .sync((holder, to) -> holder == to, MagicData.STREAM_CODEC)
                     .build());
+
+    /** Transient marks applied to entities by spells; intentionally not serialized. */
+    public static final Supplier<AttachmentType<SpellMarks>> SPELL_MARKS = TYPES.register("spell_marks",
+            () -> AttachmentType.builder(SpellMarks::new).build());
 
     private MagicAttachments() {
     }

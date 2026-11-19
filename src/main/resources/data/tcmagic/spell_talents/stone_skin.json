@@ -1,0 +1,183 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "power_1",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 6.0
+            }
+          ]
+        },
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_2",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "unyielding",
+          "perk": "tcmagic:stone_skin/unyielding",
+          "icon": "tcmagic:defense"
+        },
+        {
+          "id": "thorns",
+          "perk": "tcmagic:stone_skin/thorns",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:bleed_dot"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_4",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_5",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "unmoving",
+          "perk": "tcmagic:stone_skin/unmoving",
+          "icon": "tcmagic:earth"
+        },
+        {
+          "id": "shatter_rock",
+          "perk": "tcmagic:stone_skin/shatter_rock",
+          "tags": [
+            "tcmagic:combat",
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:area_spread"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_7",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 6.0
+            }
+          ]
+        },
+        {
+          "id": "duration_7",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_8",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_9",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 3.0
+            }
+          ]
+        },
+        {
+          "id": "power_9",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "iron_body",
+          "perk": "tcmagic:stone_skin/iron_body",
+          "icon": "tcmagic:shield_absorb"
+        },
+        {
+          "id": "earth_guard",
+          "perk": "tcmagic:stone_skin/earth_guard",
+          "tags": [
+            "tcmagic:utility"
+          ],
+          "icon": "tcmagic:knockback"
+        }
+      ]
+    }
+  ]
+}

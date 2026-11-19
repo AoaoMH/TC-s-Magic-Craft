@@ -5,6 +5,7 @@ import java.util.List;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,6 +35,8 @@ final class CastFormGameTests {
         registerChannel();
         registerProjectile();
         registerRay();
+        registerBlockRay();
+        registerEntityOrBlockRay();
     }
 
     private static void registerToggle() {
@@ -262,6 +265,111 @@ final class CastFormGameTests {
             helper.assertValueEqual(TestSpells.targets(player, TestSpells.RAY), List.<Entity>of(), "entities affected");
             helper.succeed();
         });
+        TcMagicGameTests.test("ray/requires_target_fails_with_no_cooldown", helper -> {
+            ServerPlayer player = CastingGameTests.caster(helper, TestSpells.RAY_REQUIRES_TARGET);
+            int initialProficiency = MagicData.of(player).proficiency();
+
+            helper.assertValueEqual(SpellCasting.pressUse(player), CastResult.NO_TARGET, "cast result");
+            helper.assertValueEqual(CastingGameTests.cooldown(player, TestSpells.RAY_REQUIRES_TARGET), 0L, "cooldown");
+            helper.assertValueEqual(MagicData.of(player).proficiency(), initialProficiency, "proficiency");
+            helper.succeed();
+        });
+        TcMagicGameTests.test("self/no_target_fails_with_no_cooldown", helper -> {
+            ServerPlayer player = CastingGameTests.caster(helper, TestSpells.SELF_NO_TARGET);
+            int initialProficiency = MagicData.of(player).proficiency();
+
+            helper.assertValueEqual(SpellCasting.pressUse(player), CastResult.NO_TARGET, "cast result");
+            helper.assertValueEqual(CastingGameTests.cooldown(player, TestSpells.SELF_NO_TARGET), 0L, "cooldown");
+            helper.assertValueEqual(MagicData.of(player).proficiency(), initialProficiency, "proficiency");
+            helper.succeed();
+        });
+    }
+
+    private static void registerBlockRay() {
+        TcMagicGameTests.test("ray_block/hits_target_block", helper -> {
+            ServerPlayer player = CastingGameTests.caster(helper, TestSpells.BLOCK_RAY);
+            BlockPos targetPos = new BlockPos(5, 1, 0);
+            helper.setBlock(targetPos, Blocks.GOLD_BLOCK);
+            aimAtBlock(helper, player, targetPos);
+
+            helper.assertValueEqual(SpellCasting.pressUse(player), CastResult.SUCCESS, "cast result");
+            helper.assertValueEqual(
+                    TestSpells.blockHits(player, TestSpells.BLOCK_RAY),
+                    List.of(new TestSpells.BlockHitEvent(player, TestSpells.BLOCK_RAY, helper.absolutePos(targetPos), Direction.WEST)),
+                    "hit block and face");
+            helper.assertTrue(CastingGameTests.cooldown(player, TestSpells.BLOCK_RAY) > 0, "cooldown started");
+            helper.assertTrue(MagicData.of(player).proficiency() > 0, "proficiency awarded");
+            helper.succeed();
+        });
+        TcMagicGameTests.test("ray_block/is_blocked_by_solid_block", helper -> {
+            ServerPlayer player = CastingGameTests.caster(helper, TestSpells.BLOCK_RAY);
+            BlockPos targetPos = new BlockPos(5, 1, 0);
+            helper.setBlock(targetPos, Blocks.GOLD_BLOCK);
+            helper.setBlock(new BlockPos(2, 1, 0), Blocks.STONE);
+            aimAtBlock(helper, player, targetPos);
+
+            helper.assertValueEqual(SpellCasting.pressUse(player), CastResult.NO_TARGET, "blocked cast result");
+            helper.assertValueEqual(TestSpells.blockHits(player, TestSpells.BLOCK_RAY), List.of(), "no target block recorded");
+            helper.assertValueEqual(CastingGameTests.cooldown(player, TestSpells.BLOCK_RAY), 0L, "cooldown");
+            helper.assertValueEqual(MagicData.of(player).proficiency(), 0, "proficiency");
+            helper.succeed();
+        });
+        TcMagicGameTests.test("ray_block/ignores_blocks_beyond_range", helper -> {
+            ServerPlayer player = CastingGameTests.caster(helper, TestSpells.BLOCK_RAY);
+            player.snapTo(player.getX() - 6.0, player.getY(), player.getZ());
+            BlockPos targetPos = new BlockPos(5, 1, 0);
+            helper.setBlock(targetPos, Blocks.GOLD_BLOCK);
+            aimAtBlock(helper, player, targetPos);
+
+            helper.assertValueEqual(SpellCasting.pressUse(player), CastResult.NO_TARGET, "out of range result");
+            helper.assertValueEqual(TestSpells.blockHits(player, TestSpells.BLOCK_RAY), List.of(), "no target block recorded");
+            helper.assertValueEqual(CastingGameTests.cooldown(player, TestSpells.BLOCK_RAY), 0L, "cooldown");
+            helper.assertValueEqual(MagicData.of(player).proficiency(), 0, "proficiency");
+            helper.succeed();
+        });
+    }
+
+    private static void registerEntityOrBlockRay() {
+        TcMagicGameTests.test("ray_entity_or_block/prefers_entity_over_block", helper -> {
+            ServerPlayer player = CastingGameTests.caster(helper, TestSpells.ENTITY_OR_BLOCK_RAY);
+            BlockPos blockPos = new BlockPos(6, 1, 0);
+            helper.setBlock(blockPos, Blocks.GOLD_BLOCK);
+            Pig pig = target(helper, 4.0);
+            aimAt(player, pig);
+
+            helper.assertValueEqual(SpellCasting.pressUse(player), CastResult.SUCCESS, "cast result");
+            helper.assertValueEqual(TestSpells.targets(player, TestSpells.ENTITY_OR_BLOCK_RAY), List.of(pig), "hit entity");
+            helper.assertValueEqual(TestSpells.blockHits(player, TestSpells.ENTITY_OR_BLOCK_RAY), List.of(), "did not hit block");
+            helper.assertTrue(CastingGameTests.cooldown(player, TestSpells.ENTITY_OR_BLOCK_RAY) > 0, "cooldown started");
+            helper.succeed();
+        });
+        TcMagicGameTests.test("ray_entity_or_block/falls_back_to_block", helper -> {
+            ServerPlayer player = CastingGameTests.caster(helper, TestSpells.ENTITY_OR_BLOCK_RAY);
+            BlockPos blockPos = new BlockPos(5, 1, 0);
+            helper.setBlock(blockPos, Blocks.GOLD_BLOCK);
+            aimAtBlock(helper, player, blockPos);
+
+            helper.assertValueEqual(SpellCasting.pressUse(player), CastResult.SUCCESS, "cast result");
+            helper.assertValueEqual(TestSpells.targets(player, TestSpells.ENTITY_OR_BLOCK_RAY), List.of(), "no entity hit");
+            helper.assertValueEqual(
+                    TestSpells.blockHits(player, TestSpells.ENTITY_OR_BLOCK_RAY),
+                    List.of(new TestSpells.BlockHitEvent(player, TestSpells.ENTITY_OR_BLOCK_RAY, helper.absolutePos(blockPos), Direction.WEST)),
+                    "hit block");
+            helper.assertTrue(CastingGameTests.cooldown(player, TestSpells.ENTITY_OR_BLOCK_RAY) > 0, "cooldown started");
+            helper.succeed();
+        });
+        TcMagicGameTests.test("ray_entity_or_block/fails_when_neither_hit", helper -> {
+            ServerPlayer player = CastingGameTests.caster(helper, TestSpells.ENTITY_OR_BLOCK_RAY);
+            player.setYRot(-90.0F);
+            player.setXRot(0.0F);
+
+            helper.assertValueEqual(SpellCasting.pressUse(player), CastResult.NO_TARGET, "cast result");
+            helper.assertValueEqual(TestSpells.targets(player, TestSpells.ENTITY_OR_BLOCK_RAY), List.of(), "no entity hit");
+            helper.assertValueEqual(TestSpells.blockHits(player, TestSpells.ENTITY_OR_BLOCK_RAY), List.of(), "no block hit");
+            helper.assertValueEqual(CastingGameTests.cooldown(player, TestSpells.ENTITY_OR_BLOCK_RAY), 0L, "cooldown");
+            helper.assertValueEqual(MagicData.of(player).proficiency(), 0, "proficiency");
+            helper.succeed();
+        });
     }
 
     /** A motionless pig on the caster's row, {@code distance} blocks along +X from the caster. */
@@ -279,6 +387,10 @@ final class CastFormGameTests {
 
     private static void aimAt(ServerPlayer player, Entity target) {
         player.lookAt(EntityAnchorArgument.Anchor.EYES, target.getBoundingBox().getCenter());
+    }
+
+    private static void aimAtBlock(GameTestHelper helper, ServerPlayer player, BlockPos relativePos) {
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, helper.absolutePos(relativePos).getCenter());
     }
 
     private static void assertEnded(GameTestHelper helper, ServerPlayer player, Identifier spell) {

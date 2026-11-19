@@ -1,0 +1,179 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "power_1",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "multiply": 0.2
+            }
+          ]
+        },
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_2",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "slam_impact",
+          "perk": "tcmagic:depulso/slam_impact",
+          "icon": "tcmagic:combat"
+        },
+        {
+          "id": "disperse",
+          "perk": "tcmagic:depulso/disperse",
+          "tags": [
+            "tcmagic:defense"
+          ],
+          "icon": "tcmagic:defense"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_4",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 0.5
+            }
+          ]
+        },
+        {
+          "id": "power_4",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "multiply": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "impact_damage_5",
+          "stats": [
+            {
+              "stat": "tcmagic:impact_damage",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "launch_up",
+          "perk": "tcmagic:depulso/launch_up",
+          "icon": "tcmagic:knockback"
+        },
+        {
+          "id": "recoil",
+          "perk": "tcmagic:depulso/recoil",
+          "tags": [
+            "tcmagic:mobility"
+          ],
+          "icon": "tcmagic:mobility"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_7",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 2.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_8",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "multiply": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_9",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 0.5
+            }
+          ]
+        },
+        {
+          "id": "cooldown_9",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "shockwave_ring",
+          "perk": "tcmagic:depulso/shockwave_ring",
+          "icon": "tcmagic:area_spread"
+        },
+        {
+          "id": "battering_ram",
+          "perk": "tcmagic:depulso/battering_ram",
+          "icon": "tcmagic:pierce"
+        }
+      ]
+    }
+  ]
+}

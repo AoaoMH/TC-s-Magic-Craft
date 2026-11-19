@@ -7,11 +7,11 @@ import net.minecraft.sounds.SoundSource;
 import tc.magiccraft.core.player.MagicData;
 
 /**
- * Magic level curve (levels 1 to 20), proficiency carry-over, and level-up notifications.
+ * Magic level curve (levels 1 to 40), proficiency carry-over, and level-up notifications.
  */
 public final class MagicProgress {
     public static final int MIN_LEVEL = 1;
-    public static final int MAX_LEVEL = 20;
+    public static final int MAX_LEVEL = 40;
     private static final int BASE_PROFICIENCY_PER_LEVEL = 100;
     private static final int STEP_PROFICIENCY_PER_LEVEL = 50;
 
@@ -32,12 +32,17 @@ public final class MagicProgress {
         return BASE_PROFICIENCY_PER_LEVEL + STEP_PROFICIENCY_PER_LEVEL * (level - 1);
     }
 
-    /** Total cumulative talent points granted by reaching {@code level}. */
+    /** Total talent points a player of {@code level} has: one per magic level. */
     public static int totalTalentPointsForLevel(int level) {
-        return Math.max(0, Math.min(MAX_LEVEL, level) - MIN_LEVEL);
+        return Math.clamp(level, MIN_LEVEL, MAX_LEVEL);
     }
 
-    /** Pure level-up math: applies {@code amount} proficiency with overflow carry-over up to level 20. */
+    /** Total talent points available to a player: magic level plus permanent bonus talent points. */
+    public static int totalTalentPoints(MagicData data) {
+        return totalTalentPointsForLevel(data.level()) + Math.max(0, data.bonusTalentPoints());
+    }
+
+    /** Pure level-up math: applies {@code amount} proficiency with overflow carry-over up to the level cap. */
     public static ProgressResult grantProficiency(MagicData data, int amount) {
         int level = Math.clamp(data.level(), MIN_LEVEL, MAX_LEVEL);
         if (level >= MAX_LEVEL) {

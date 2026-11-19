@@ -5,7 +5,10 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import org.jspecify.annotations.Nullable;
 
@@ -38,7 +41,14 @@ final class CastSessions {
     private CastSessions() {
     }
 
-    record ActiveCast(@Nullable SpellSlot slot, CastContext context, SustainedSpell.Effect effect, long endGameTime) {
+    record ActiveCast(
+            @Nullable SpellSlot slot,
+            CastContext context,
+            SustainedSpell.Effect effect,
+            long startedAtTick,
+            long endGameTime,
+            AtomicBoolean skipCooldownOnEnd,
+            AtomicReference<Double> cooldownScale) {
     }
 
     static @Nullable ActiveCast get(ServerPlayer player, Identifier spellId) {
@@ -48,6 +58,11 @@ final class CastSessions {
 
     static boolean isActive(ServerPlayer player, Identifier spellId) {
         return get(player, spellId) != null;
+    }
+
+    static Optional<CastContext> activeContext(ServerPlayer player, Identifier spellId) {
+        ActiveCast active = get(player, spellId);
+        return active != null ? Optional.of(active.context()) : Optional.empty();
     }
 
     static boolean lightsWand(ServerPlayer player) {
@@ -66,19 +81,24 @@ final class CastSessions {
     static void start(@Nullable SpellSlot slot, CastContext context, SustainedSpell.Effect effect) {
         ServerPlayer caster = context.caster();
         if (context.spell().form() == CastForm.CHANNEL) {
-            endChannels(caster);
+            endChannels(caster, SustainedSpell.EndReason.INTERRUPTED);
         }
         if (isActive(caster, context.spellId())) {
-            end(caster, context.spellId());
+            end(caster, context.spellId(), SustainedSpell.EndReason.INTERRUPTED);
         }
-        boolean timed = context.values().durationTicks() > 0;
-        long endGameTime = timed ? context.level().getGameTime() + context.values().durationTicks() : Long.MAX_VALUE;
+        long now = context.level().getGameTime();
+        boolean timed = context.values().durationTicks() > 0 && effect.expiresWithDuration();
+        long endGameTime = timed ? now + context.values().durationTicks() : Long.MAX_VALUE;
         ACTIVE.computeIfAbsent(caster.getUUID(), ignored -> new LinkedHashMap<>())
-                .put(context.spellId(), new ActiveCast(slot, context, effect, endGameTime));
+                .put(context.spellId(), new ActiveCast(slot, context, effect, now, endGameTime, new AtomicBoolean(false), new AtomicReference<>(1.0)));
         syncActiveSpells(caster);
     }
 
     static void end(ServerPlayer player, Identifier spellId) {
+        end(player, spellId, SustainedSpell.EndReason.MANUAL);
+    }
+
+    static void end(ServerPlayer player, Identifier spellId, SustainedSpell.EndReason reason) {
         Map<Identifier, ActiveCast> sessions = ACTIVE.get(player.getUUID());
         if (sessions == null) {
             return;
@@ -91,11 +111,35 @@ final class CastSessions {
             ACTIVE.remove(player.getUUID());
         }
         try {
-            active.effect().end();
+            active.effect().end(reason);
         } finally {
-            SpellCasting.startCooldown(active.context());
+            if (!active.skipCooldownOnEnd().get()) {
+                SpellCasting.startCooldown(active.context(), active.cooldownScale().get());
+            }
             syncActiveSpells(player);
         }
+    }
+
+    static void skipNextCooldown(ServerPlayer player, Identifier spellId) {
+        ActiveCast active = get(player, spellId);
+        if (active != null) {
+            active.skipCooldownOnEnd().set(true);
+        }
+    }
+
+    static void scaleNextCooldown(ServerPlayer player, Identifier spellId, double scale) {
+        ActiveCast active = get(player, spellId);
+        if (active != null) {
+            active.cooldownScale().set(Math.max(0.0, scale));
+        }
+    }
+
+    static long activeElapsedTicks(ServerPlayer player, Identifier spellId) {
+        ActiveCast active = get(player, spellId);
+        if (active == null) {
+            return -1L;
+        }
+        return Math.max(0L, player.level().getGameTime() - active.startedAtTick());
     }
 
     static void endChannelForSlot(ServerPlayer player, SpellSlot slot) {
@@ -105,19 +149,19 @@ final class CastSessions {
         }
         for (ActiveCast active : List.copyOf(sessions.values())) {
             if (active.slot() == slot && active.context().spell().form() == CastForm.CHANNEL) {
-                end(player, active.context().spellId());
+                end(player, active.context().spellId(), SustainedSpell.EndReason.MANUAL);
             }
         }
     }
 
-    static void endChannels(ServerPlayer player) {
+    static void endChannels(ServerPlayer player, SustainedSpell.EndReason reason) {
         Map<Identifier, ActiveCast> sessions = ACTIVE.get(player.getUUID());
         if (sessions == null) {
             return;
         }
         for (ActiveCast active : List.copyOf(sessions.values())) {
             if (active.context().spell().form() == CastForm.CHANNEL) {
-                end(player, active.context().spellId());
+                end(player, active.context().spellId(), reason);
             }
         }
     }
@@ -128,7 +172,7 @@ final class CastSessions {
             return;
         }
         for (Identifier spellId : List.copyOf(sessions.keySet())) {
-            end(player, spellId);
+            end(player, spellId, SustainedSpell.EndReason.INTERRUPTED);
         }
     }
 
@@ -166,8 +210,10 @@ final class CastSessions {
             for (ActiveCast active : List.copyOf(sessions.values())) {
                 ServerPlayer caster = active.context().caster();
                 ServerPlayer current = event.getServer().getPlayerList().getPlayer(caster.getUUID());
-                if (!shouldContinue(current, active)) {
-                    end(caster, active.context().spellId());
+                if (current == caster && caster.level().getGameTime() >= active.endGameTime()) {
+                    end(caster, active.context().spellId(), SustainedSpell.EndReason.EXPIRED);
+                } else if (!shouldContinue(current, active)) {
+                    end(caster, active.context().spellId(), SustainedSpell.EndReason.INTERRUPTED);
                 }
             }
         }

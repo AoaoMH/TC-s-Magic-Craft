@@ -1,15 +1,25 @@
 package tc.magiccraft.gametest;
 
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
 import java.util.Optional;
+import tc.magiccraft.TcMagic;
+import tc.magiccraft.content.wizarding.WandCores;
+import tc.magiccraft.content.wizarding.WizardingItems;
+import tc.magiccraft.core.MagicAttributes;
 import tc.magiccraft.core.cast.CastResult;
 import tc.magiccraft.core.cast.SpellCasting;
+import tc.magiccraft.core.item.WandBasicAttack;
 import tc.magiccraft.core.player.MagicData;
 import tc.magiccraft.core.player.SpellSelection;
 import tc.magiccraft.core.player.SpellSlot;
@@ -139,6 +149,53 @@ final class CastingGameTests {
             TestPlayers.holdWand(respawned);
 
             helper.assertValueEqual(SpellCasting.cast(respawned, TestSpells.SELF_A), CastResult.ON_COOLDOWN, "cast after respawn");
+            helper.succeed();
+        });
+        TcMagicGameTests.test("basic_attack/troll_whisker_splashes_nearby_targets", helper -> {
+            ServerPlayer caster = TestPlayers.spawn(helper, 0.5, 0, 0.5);
+            var crit = caster.getAttribute(MagicAttributes.CRIT_CHANCE);
+            crit.setBaseValue(0.0);
+            crit.addTransientModifier(new AttributeModifier(TcMagic.id("test_no_crit"), -1.0, AttributeModifier.Operation.ADD_VALUE));
+            caster.setItemInHand(InteractionHand.MAIN_HAND, WizardingItems.wandStack(WizardingItems.NOVICE_WAND.get(), WandCores.TROLL_WHISKER));
+            caster.doTick();
+
+            Creeper primary = helper.spawnWithNoFreeWill(EntityType.CREEPER, new Vec3(5.5, 0, 0.5));
+            Creeper nearbyOne = helper.spawnWithNoFreeWill(EntityType.CREEPER, new Vec3(5.5, 0, 1.5));
+            Creeper nearbyTwo = helper.spawnWithNoFreeWill(EntityType.CREEPER, new Vec3(5.5, 0, -0.5));
+            Creeper tooFar = helper.spawnWithNoFreeWill(EntityType.CREEPER, new Vec3(8.5, 0, 0.5));
+            for (Creeper mob : new Creeper[] {primary, nearbyOne, nearbyTwo, tooFar}) {
+                mob.setNoGravity(true);
+            }
+            caster.lookAt(EntityAnchorArgument.Anchor.EYES, primary.getBoundingBox().getCenter());
+
+            helper.assertValueEqual(SpellCasting.castBasic(caster), CastResult.SUCCESS, "troll whisker splash cast");
+            helper.assertTrue(Math.abs((primary.getMaxHealth() - primary.getHealth()) - 4.5F) < 1.0E-3, "primary takes full 4.5 damage");
+            helper.assertTrue(Math.abs((nearbyOne.getMaxHealth() - nearbyOne.getHealth()) - 2.25F) < 1.0E-3, "nearby target 1 takes half 2.25 splash damage");
+            helper.assertTrue(Math.abs((nearbyTwo.getMaxHealth() - nearbyTwo.getHealth()) - 2.25F) < 1.0E-3, "nearby target 2 takes half 2.25 splash damage");
+            helper.assertValueEqual(tooFar.getHealth(), tooFar.getMaxHealth(), "target beyond 2 blocks is spared");
+            helper.succeed();
+        });
+        TcMagicGameTests.test("basic_attack/binds_to_hotbar_and_right_slots_and_casts", helper -> {
+            ServerPlayer caster = TestPlayers.spawn(helper, 0.5, 0, 0.5);
+            TestPlayers.holdWand(caster);
+
+            helper.assertTrue(
+                    SpellSelection.bind(caster, SpellSlot.HOTBAR_1, Optional.of(WandBasicAttack.ID)),
+                    "basic attack can be bound to hotbar without learning");
+            helper.assertTrue(
+                    SpellSelection.bind(caster, SpellSlot.RIGHT, Optional.of(WandBasicAttack.ID)),
+                    "basic attack can be bound to right click without learning");
+            helper.assertValueEqual(
+                    MagicData.of(caster).spellIn(SpellSlot.HOTBAR_1),
+                    Optional.of(WandBasicAttack.ID),
+                    "hotbar 1 holds basic attack");
+
+            Creeper target = helper.spawnWithNoFreeWill(EntityType.CREEPER, new Vec3(5.5, 0, 0.5));
+            target.setNoGravity(true);
+            caster.lookAt(EntityAnchorArgument.Anchor.EYES, target.getBoundingBox().getCenter());
+
+            helper.assertValueEqual(SpellCasting.castSlot(caster, SpellSlot.HOTBAR_1), CastResult.SUCCESS, "hotbar basic attack cast");
+            helper.assertTrue(target.getHealth() < target.getMaxHealth(), "target took damage from hotbar basic attack");
             helper.succeed();
         });
     }

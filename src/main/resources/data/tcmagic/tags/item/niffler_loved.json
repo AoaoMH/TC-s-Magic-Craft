@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:gold_nugget",
+    "minecraft:gold_ingot",
+    "minecraft:raw_gold",
+    "minecraft:emerald",
+    "minecraft:diamond",
+    "minecraft:amethyst_shard",
+    "tcmagic:moonstone"
+  ]
+}

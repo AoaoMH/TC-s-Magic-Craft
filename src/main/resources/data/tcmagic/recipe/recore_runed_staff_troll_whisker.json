@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:runed_staff",
+  "addition": "tcmagic:troll_whisker",
+  "result": {
+    "id": "tcmagic:runed_staff",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:troll_whisker"
+    }
+  }
+}

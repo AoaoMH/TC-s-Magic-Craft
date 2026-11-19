@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:apprentice_staff",
+  "addition": "minecraft:string",
+  "result": {
+    "id": "tcmagic:apprentice_staff",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:unicorn_hair"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.06
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tcmagic:ember_staff",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "tcmagic:wand_core": "tcmagic:phoenix_feather"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "tcmagic:chests/nether_bridge"
+}

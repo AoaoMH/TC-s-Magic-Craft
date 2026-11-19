@@ -1,0 +1,176 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_2",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "stop_target",
+          "perk": "tcmagic:arresto_momentum/stop_target",
+          "tags": [
+            "tcmagic:control",
+            "tcmagic:defense"
+          ],
+          "icon": "tcmagic:root"
+        },
+        {
+          "id": "glide",
+          "perk": "tcmagic:arresto_momentum/glide",
+          "icon": "tcmagic:mobility"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_4",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_5",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "auto_trigger",
+          "perk": "tcmagic:arresto_momentum/auto_trigger",
+          "icon": "tcmagic:auto_trigger"
+        },
+        {
+          "id": "landing_shock",
+          "perk": "tcmagic:arresto_momentum/landing_shock",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:area_spread"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -2.5
+            }
+          ]
+        },
+        {
+          "id": "duration_7",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_8",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "feather_jump",
+          "perk": "tcmagic:arresto_momentum/feather_jump",
+          "icon": "tcmagic:utility"
+        },
+        {
+          "id": "duration_9",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "feather_fall",
+          "perk": "tcmagic:arresto_momentum/feather_fall",
+          "icon": "tcmagic:defense"
+        },
+        {
+          "id": "air_step",
+          "perk": "tcmagic:arresto_momentum/air_step",
+          "icon": "tcmagic:control"
+        }
+      ]
+    }
+  ]
+}

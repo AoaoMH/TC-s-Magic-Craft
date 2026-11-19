@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tcmagic:ember_staff",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "tcmagic:wand_core": "tcmagic:phoenix_feather"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.08
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tcmagic:arcane_insight"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "tcmagic:chests/bastion_treasure"
+}

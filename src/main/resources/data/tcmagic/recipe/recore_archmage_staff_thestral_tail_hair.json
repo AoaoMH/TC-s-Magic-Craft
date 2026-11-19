@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:archmage_staff",
+  "addition": "minecraft:phantom_membrane",
+  "result": {
+    "id": "tcmagic:archmage_staff",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:thestral_tail_hair"
+    }
+  }
+}

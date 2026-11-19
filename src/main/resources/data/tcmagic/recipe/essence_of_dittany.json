@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tcmagic:dittany_leaf",
+    "tcmagic:dittany_leaf",
+    "tcmagic:moondew_drop",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "tcmagic:essence_of_dittany"
+  }
+}

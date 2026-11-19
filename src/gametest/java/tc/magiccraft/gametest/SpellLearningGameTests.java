@@ -1,6 +1,7 @@
 package tc.magiccraft.gametest;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import net.minecraft.commands.CommandSourceStack;
@@ -8,7 +9,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import tc.magiccraft.core.MagicItems;
 import tc.magiccraft.core.player.MagicData;
 import tc.magiccraft.core.spell.SpellText;
@@ -103,6 +108,18 @@ final class SpellLearningGameTests {
             helper.assertValueEqual(MagicData.of(player), before, "magic data");
             helper.succeed();
         });
+    }
+
+    /** Verifies each spell's shapeless spell book crafting recipe against its expected material. */
+    static void registerBookRecipes(Map<Identifier, Item> materials) {
+        materials.forEach((spell, ingredient) -> TcMagicGameTests.test("recipe/spell_book_" + spell.getPath(), helper -> {
+            CraftingInput input = CraftingInput.of(2, 1, List.of(new ItemStack(Items.BOOK), new ItemStack(ingredient)));
+            Optional<ItemStack> crafted = helper.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
+                    .map(recipe -> recipe.value().assemble(input));
+            helper.assertTrue(crafted.isPresent() && ItemStack.matches(crafted.get(), MagicItems.spellBook(spell)),
+                    "crafting result for " + spell + ": " + crafted);
+            helper.succeed();
+        }));
     }
 
     /** A player holding a book of the given spell. */

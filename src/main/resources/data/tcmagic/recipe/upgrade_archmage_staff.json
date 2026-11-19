@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:umbral_staff",
+  "addition": "tcmagic:archmage_staff_blank",
+  "result": {
+    "id": "tcmagic:archmage_staff"
+  }
+}

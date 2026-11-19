@@ -174,7 +174,7 @@ public final class SpellHotbarHud {
             if (slot == SpellSlot.LEFT) {
                 Minecraft mc = Minecraft.getInstance();
                 ItemStack held = mc.player != null ? mc.player.getMainHandItem() : ItemStack.EMPTY;
-                int boltColor = held.getItem() instanceof WandItem wand ? wand.basicAttack().color() : 0x7CE8FF;
+                int boltColor = held.getItem() instanceof WandItem ? WandItem.basicAttack(held).color() : 0x7CE8FF;
                 int glow = 0xAA000000 | (boltColor & 0x00FFFFFF);
                 int cx = x + SLOT_SIZE / 2;
                 int cy = y + SLOT_SIZE / 2 - 1;

@@ -2,7 +2,14 @@ package tc.magiccraft.client.gui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.List;
+import java.util.stream.IntStream;
+
 import org.junit.jupiter.api.Test;
+
+import net.minecraft.resources.Identifier;
+import tc.magiccraft.TcMagic;
+import tc.magiccraft.core.item.WandBasicAttack;
 
 class SpellWheelLayoutTest {
     @Test
@@ -36,5 +43,47 @@ class SpellWheelLayoutTest {
             SpellWheelLayout.Point p = SpellWheelLayout.itemCenter(index, 6, 200, 150, 77);
             assertEquals(index, SpellWheelLayout.hoveredIndex(p.x(), p.y(), 200, 150, 6, 41, 117));
         }
+    }
+
+    @Test
+    void paginatesAcrossTwelveSlotsPerPage() {
+        assertEquals(12, SpellWheelLayout.PAGE_SIZE);
+        assertEquals(0, SpellWheelLayout.pageCount(0));
+        assertEquals(1, SpellWheelLayout.pageCount(1));
+        assertEquals(1, SpellWheelLayout.pageCount(12));
+        assertEquals(2, SpellWheelLayout.pageCount(13));
+        assertEquals(3, SpellWheelLayout.pageCount(26));
+
+        assertEquals(0, SpellWheelLayout.clampPage(0, 0));
+        assertEquals(0, SpellWheelLayout.clampPage(3, 0));
+        assertEquals(0, SpellWheelLayout.clampPage(-1, 26));
+        assertEquals(2, SpellWheelLayout.clampPage(5, 26));
+
+        assertEquals(List.of(), SpellWheelLayout.pageSlice(List.of(), 0));
+        assertEquals(List.of(0), SpellWheelLayout.pageSlice(range(1), 0));
+        assertEquals(range(12), SpellWheelLayout.pageSlice(range(12), 0));
+        assertEquals(range(12), SpellWheelLayout.pageSlice(range(13), 0));
+        assertEquals(List.of(12), SpellWheelLayout.pageSlice(range(13), 1));
+
+        List<Integer> twentySix = range(26);
+        assertEquals(twentySix.subList(0, 12), SpellWheelLayout.pageSlice(twentySix, 0));
+        assertEquals(twentySix.subList(12, 24), SpellWheelLayout.pageSlice(twentySix, 1));
+        assertEquals(twentySix.subList(24, 26), SpellWheelLayout.pageSlice(twentySix, 2));
+        assertEquals(twentySix.subList(24, 26), SpellWheelLayout.pageSlice(twentySix, 9));
+    }
+
+    @Test
+    void wheelEntriesAlwaysIncludeBasicAttackFirstWithoutDuplicates() {
+        assertEquals(List.of(WandBasicAttack.ID), SpellWheelLayout.wheelEntries(List.of()));
+
+        Identifier lumos = TcMagic.id("lumos");
+        Identifier stupefy = TcMagic.id("stupefy");
+        assertEquals(
+                List.of(WandBasicAttack.ID, lumos, stupefy),
+                SpellWheelLayout.wheelEntries(List.of(lumos, WandBasicAttack.ID, stupefy)));
+    }
+
+    private static List<Integer> range(int count) {
+        return IntStream.range(0, count).boxed().toList();
     }
 }

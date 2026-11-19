@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:dark_forest",
+    "minecraft:lush_caves"
+  ],
+  "features": [
+    "tcmagic:wild_mandrake"
+  ],
+  "step": "vegetal_decoration"
+}

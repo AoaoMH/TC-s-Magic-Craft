@@ -1,0 +1,179 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "power_1",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 4.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_2",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "lava_touch",
+          "perk": "tcmagic:smelt/lava_touch",
+          "tags": [
+            "tcmagic:environment"
+          ],
+          "icon": "tcmagic:fire"
+        },
+        {
+          "id": "cooking",
+          "perk": "tcmagic:smelt/cooking",
+          "icon": "tcmagic:utility"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        },
+        {
+          "id": "radius_4",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_5",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "enrich",
+          "perk": "tcmagic:smelt/enrich",
+          "icon": "tcmagic:drop_bonus"
+        },
+        {
+          "id": "residual_heat",
+          "perk": "tcmagic:smelt/residual_heat",
+          "icon": "tcmagic:area_spread"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_7",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 8.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_8",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_9",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 4.0
+            }
+          ]
+        },
+        {
+          "id": "radius_9",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "pocket_furnace",
+          "perk": "tcmagic:smelt/pocket_furnace",
+          "icon": "tcmagic:direct_pickup"
+        },
+        {
+          "id": "scorch",
+          "perk": "tcmagic:smelt/scorch",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:bleed_dot"
+        }
+      ]
+    }
+  ]
+}

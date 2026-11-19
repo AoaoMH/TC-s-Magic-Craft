@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,wild=false": {
+      "model": "tcmagic:block/mandrake_stage0"
+    },
+    "age=0,wild=true": {
+      "model": "tcmagic:block/mandrake_stage0"
+    },
+    "age=1,wild=false": {
+      "model": "tcmagic:block/mandrake_stage1"
+    },
+    "age=1,wild=true": {
+      "model": "tcmagic:block/mandrake_stage1"
+    },
+    "age=2,wild=false": {
+      "model": "tcmagic:block/mandrake_stage2"
+    },
+    "age=2,wild=true": {
+      "model": "tcmagic:block/mandrake_stage2"
+    },
+    "age=3,wild=false": {
+      "model": "tcmagic:block/mandrake_stage3"
+    },
+    "age=3,wild=true": {
+      "model": "tcmagic:block/mandrake_stage3"
+    }
+  }
+}

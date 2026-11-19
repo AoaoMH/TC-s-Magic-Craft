@@ -1,6 +1,8 @@
 {
   "values": [
     "minecraft:ender_dragon",
-    "minecraft:wither"
+    "minecraft:wither",
+    "tcmagic:troll",
+    "tcmagic:umbral_archmage"
   ]
 }

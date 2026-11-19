@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:elder_wand",
+  "addition": "minecraft:string",
+  "result": {
+    "id": "tcmagic:elder_wand",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:unicorn_hair"
+    }
+  }
+}

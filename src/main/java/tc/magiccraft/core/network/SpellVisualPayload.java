@@ -1,6 +1,9 @@
 package tc.magiccraft.core.network;
 
+import java.util.function.Consumer;
 import java.util.function.IntFunction;
+
+import org.jspecify.annotations.Nullable;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -26,6 +29,7 @@ public record SpellVisualPayload(
         double targetZ,
         int color) implements CustomPacketPayload {
     private static final double BROADCAST_RADIUS_SQR = 64.0 * 64.0;
+    private static @Nullable Consumer<SpellVisualPayload> broadcastObserver;
 
     public enum Kind {
         FLICK_BOLT,
@@ -40,7 +44,15 @@ public record SpellVisualPayload(
         STUN_START,
         STUN_END,
         WISP_START,
-        WISP_END;
+        WISP_END,
+        CRIT_HIT,
+        CHAIN_ARC,
+        /** The hit carried an element its target is weak to. */
+        WEAK_HIT,
+        /** The hit carried an element its target resists. */
+        RESIST_HIT,
+        /** A boss wind-up or summoning omen at the target position. */
+        OMEN;
 
         private static final IntFunction<Kind> BY_ID = ByIdMap.continuous(Kind::ordinal, values(), ByIdMap.OutOfBoundsStrategy.CLAMP);
         public static final StreamCodec<ByteBuf, Kind> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Kind::ordinal);
@@ -75,6 +87,11 @@ public record SpellVisualPayload(
         return new Vec3(targetX, targetY, targetZ);
     }
 
+    /** Lets game tests see every broadcast payload, including ones with no viewer in range. */
+    public static void setBroadcastObserverForTest(@Nullable Consumer<SpellVisualPayload> observer) {
+        broadcastObserver = observer;
+    }
+
     public static void broadcast(ServerPlayer caster, Kind kind, int targetId, Vec3 targetPos, int color) {
         broadcastNearby(caster.level(), caster.position(), caster.getId(), kind, targetId, targetPos, color);
     }
@@ -88,6 +105,9 @@ public record SpellVisualPayload(
             Vec3 targetPos,
             int color) {
         SpellVisualPayload payload = new SpellVisualPayload(casterId, kind, targetId, targetPos.x, targetPos.y, targetPos.z, color);
+        if (broadcastObserver != null) {
+            broadcastObserver.accept(payload);
+        }
         for (ServerPlayer viewer : level.players()) {
             if (viewer.distanceToSqr(origin) <= BROADCAST_RADIUS_SQR
                     && viewer.connection != null

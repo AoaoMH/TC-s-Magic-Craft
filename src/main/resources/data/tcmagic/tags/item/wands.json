@@ -1,7 +1,15 @@
 {
   "values": [
-    "tcmagic:holly_wand",
-    "tcmagic:vine_wand",
-    "tcmagic:hawthorn_wand"
+    "tcmagic:novice_wand",
+    "tcmagic:apprentice_staff",
+    "tcmagic:runed_staff",
+    "tcmagic:umbral_staff",
+    "tcmagic:archmage_staff",
+    "tcmagic:prospector_staff",
+    "tcmagic:ember_staff",
+    "tcmagic:frostwhisper_staff",
+    "tcmagic:trollbone_staff",
+    "tcmagic:eclipse_staff",
+    "tcmagic:elder_wand"
   ]
 }

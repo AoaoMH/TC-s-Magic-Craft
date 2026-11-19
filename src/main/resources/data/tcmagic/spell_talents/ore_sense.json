@@ -1,0 +1,173 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "radius_1",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 3.0
+            }
+          ]
+        },
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_2",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "treasure_hunt",
+          "perk": "tcmagic:ore_sense/treasure_hunt",
+          "icon": "tcmagic:drop_bonus"
+        },
+        {
+          "id": "life_sense",
+          "perk": "tcmagic:ore_sense/life_sense",
+          "icon": "tcmagic:vulnerable_mark"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_4",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 3.0
+            }
+          ]
+        },
+        {
+          "id": "radius_4",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_5",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "ore_filter",
+          "perk": "tcmagic:ore_sense/ore_filter",
+          "icon": "tcmagic:earth"
+        },
+        {
+          "id": "tally",
+          "perk": "tcmagic:ore_sense/tally",
+          "icon": "tcmagic:utility"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -5.0
+            }
+          ]
+        },
+        {
+          "id": "duration_7",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_8",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_9",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 4.0
+            }
+          ]
+        },
+        {
+          "id": "duration_9",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "shared_vision",
+          "perk": "tcmagic:ore_sense/shared_vision",
+          "icon": "tcmagic:ally_share"
+        },
+        {
+          "id": "vein_bonus",
+          "perk": "tcmagic:ore_sense/vein_bonus",
+          "icon": "tcmagic:gathering"
+        }
+      ]
+    }
+  ]
+}

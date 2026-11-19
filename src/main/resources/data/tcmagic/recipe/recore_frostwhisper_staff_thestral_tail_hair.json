@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:frostwhisper_staff",
+  "addition": "minecraft:phantom_membrane",
+  "result": {
+    "id": "tcmagic:frostwhisper_staff",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:thestral_tail_hair"
+    }
+  }
+}

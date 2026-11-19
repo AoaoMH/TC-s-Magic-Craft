@@ -1,0 +1,166 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 60.0
+            }
+          ]
+        },
+        {
+          "id": "move_speed",
+          "perk": "tcmagic:lumos/move_speed",
+          "icon": "tcmagic:mobility"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_2",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 60.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "sunfire",
+          "perk": "tcmagic:lumos/sunfire",
+          "tags": [
+            "tcmagic:combat",
+            "tcmagic:fire"
+          ],
+          "icon": "tcmagic:fire"
+        },
+        {
+          "id": "night_eye",
+          "perk": "tcmagic:lumos/night_eye",
+          "icon": "tcmagic:light"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "haste",
+          "perk": "tcmagic:lumos/haste",
+          "icon": "tcmagic:gathering"
+        },
+        {
+          "id": "duration_4",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 120.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_5",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 120.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "blinding_flash",
+          "perk": "tcmagic:lumos/blinding_flash",
+          "tags": [
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:stun"
+        },
+        {
+          "id": "beacon_light",
+          "perk": "tcmagic:lumos/beacon_light",
+          "tags": [
+            "tcmagic:environment"
+          ],
+          "icon": "tcmagic:environment"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "blind_immune",
+          "perk": "tcmagic:lumos/blind_immune",
+          "icon": "tcmagic:defense"
+        },
+        {
+          "id": "reveal_hostiles",
+          "perk": "tcmagic:lumos/reveal_hostiles",
+          "icon": "tcmagic:vulnerable_mark"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_8",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 180.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_9",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 4.0
+            }
+          ]
+        },
+        {
+          "id": "aura_share",
+          "perk": "tcmagic:lumos/aura_share",
+          "icon": "tcmagic:ally_share"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "eternal_day",
+          "perk": "tcmagic:lumos/eternal_day",
+          "icon": "tcmagic:utility"
+        },
+        {
+          "id": "sacred_radiance",
+          "perk": "tcmagic:lumos/sacred_radiance",
+          "tags": [
+            "tcmagic:defense"
+          ],
+          "icon": "tcmagic:shield_absorb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,15 @@
 package tc.magiccraft.client.gui;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.resources.Identifier;
+import tc.magiccraft.core.item.WandBasicAttack;
+
 /** Pure radial geometry for the spell wheel so selection math can be unit-tested without a client. */
 public final class SpellWheelLayout {
+    public static final int PAGE_SIZE = 12;
+
     private SpellWheelLayout() {
     }
 
@@ -48,5 +56,42 @@ public final class SpellWheelLayout {
         double normalized = ((angleFromTop % fullCircle) + fullCircle) % fullCircle;
         double sector = fullCircle / count;
         return (int) Math.floor((normalized + sector / 2.0) / sector) % count;
+    }
+
+    /** Number of wheel pages required for {@code totalItems} spells. */
+    public static int pageCount(int totalItems) {
+        return totalItems <= 0 ? 0 : (totalItems + PAGE_SIZE - 1) / PAGE_SIZE;
+    }
+
+    /** Clamps a 0-based page index into the valid range for {@code totalItems}. */
+    public static int clampPage(int page, int totalItems) {
+        int count = pageCount(totalItems);
+        return count == 0 ? 0 : Math.clamp(page, 0, count - 1);
+    }
+
+    /** Returns the slice of up to {@link #PAGE_SIZE} spells visible on {@code page}. */
+    public static <T> List<T> pageSlice(List<T> items, int page) {
+        if (items.isEmpty()) {
+            return List.of();
+        }
+        int safePage = clampPage(page, items.size());
+        int from = safePage * PAGE_SIZE;
+        int to = Math.min(items.size(), from + PAGE_SIZE);
+        return List.copyOf(items.subList(from, to));
+    }
+
+    /**
+     * Entries displayed in the spell wheel: innate wand attack is always listed first so players
+     * can bind it to any mouse button or quick-cast hotkey without needing to learn it.
+     */
+    public static List<Identifier> wheelEntries(List<Identifier> learnedSpells) {
+        List<Identifier> entries = new ArrayList<>(learnedSpells.size() + 1);
+        entries.add(WandBasicAttack.ID);
+        for (Identifier spell : learnedSpells) {
+            if (!WandBasicAttack.ID.equals(spell)) {
+                entries.add(spell);
+            }
+        }
+        return List.copyOf(entries);
     }
 }

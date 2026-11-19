@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "spiked=false": {
+      "model": "tcmagic:block/conjured_stone"
+    },
+    "spiked=true": {
+      "model": "tcmagic:block/conjured_stone"
+    }
+  }
+}

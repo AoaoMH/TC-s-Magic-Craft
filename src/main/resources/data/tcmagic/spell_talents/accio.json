@@ -1,0 +1,175 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "range_1",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        },
+        {
+          "id": "radius_1",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_2",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "entangle",
+          "perk": "tcmagic:accio/entangle",
+          "icon": "tcmagic:root"
+        },
+        {
+          "id": "scavenger",
+          "perk": "tcmagic:accio/scavenger",
+          "tags": [
+            "tcmagic:gathering"
+          ],
+          "icon": "tcmagic:direct_pickup"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_4",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        },
+        {
+          "id": "range_4",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_5",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radial_pull",
+          "perk": "tcmagic:accio/radial_pull",
+          "icon": "tcmagic:area_spread"
+        },
+        {
+          "id": "phase_pull",
+          "perk": "tcmagic:accio/phase_pull",
+          "icon": "tcmagic:pierce"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_7",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 6.0
+            }
+          ]
+        },
+        {
+          "id": "radius_7",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_8",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "swift_pull",
+          "perk": "tcmagic:accio/swift_pull",
+          "icon": "tcmagic:mobility"
+        },
+        {
+          "id": "cooldown_9",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "magnetic_field",
+          "perk": "tcmagic:accio/magnetic_field",
+          "icon": "tcmagic:auto_trigger"
+        },
+        {
+          "id": "boomerang_toss",
+          "perk": "tcmagic:accio/boomerang_toss",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:knockback"
+        }
+      ]
+    }
+  ]
+}

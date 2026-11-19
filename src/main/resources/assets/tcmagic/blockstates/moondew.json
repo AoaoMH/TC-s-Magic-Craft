@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "harvested_tonight=false,open=false": {
+      "model": "tcmagic:block/moondew_stage0"
+    },
+    "harvested_tonight=true,open=false": {
+      "model": "tcmagic:block/moondew_stage0"
+    },
+    "harvested_tonight=false,open=true": {
+      "model": "tcmagic:block/moondew_stage1"
+    },
+    "harvested_tonight=true,open=true": {
+      "model": "tcmagic:block/moondew_stage1"
+    }
+  }
+}

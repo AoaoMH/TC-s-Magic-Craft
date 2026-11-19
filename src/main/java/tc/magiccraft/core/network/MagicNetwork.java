@@ -18,10 +18,14 @@ public final class MagicNetwork {
             registrar.playToServer(CastSlotPayload.TYPE, CastSlotPayload.STREAM_CODEC, CastSlotPayload::handle);
             registrar.playToServer(ReleaseCastPayload.TYPE, ReleaseCastPayload.STREAM_CODEC, ReleaseCastPayload::handle);
             registrar.playToServer(BasicCastPayload.TYPE, BasicCastPayload.STREAM_CODEC, BasicCastPayload::handle);
-            registrar.playToServer(AllocateTalentPayload.TYPE, AllocateTalentPayload.STREAM_CODEC, AllocateTalentPayload::handle);
+            registrar.playToServer(UnlockSpellTalentPayload.TYPE, UnlockSpellTalentPayload.STREAM_CODEC, UnlockSpellTalentPayload::handle);
+            registrar.playToServer(ResetSpellTalentsPayload.TYPE, ResetSpellTalentsPayload.STREAM_CODEC, ResetSpellTalentsPayload::handle);
+            registrar.playToServer(SpellActionPayload.TYPE, SpellActionPayload.STREAM_CODEC, SpellActionPayload::handle);
             registrar.playToClient(ActiveSpellPayload.TYPE, ActiveSpellPayload.STREAM_CODEC);
             registrar.playToClient(SpellVisualPayload.TYPE, SpellVisualPayload.STREAM_CODEC);
-            registrar.playToClient(SyncTalentTreePayload.TYPE, SyncTalentTreePayload.STREAM_CODEC);
+            registrar.playToClient(SyncSpellTalentsPayload.TYPE, SyncSpellTalentsPayload.STREAM_CODEC);
+            registrar.playToClient(SyncConfigPayload.TYPE, SyncConfigPayload.STREAM_CODEC);
+            registrar.playToClient(OreSensePayload.TYPE, OreSensePayload.STREAM_CODEC);
         });
     }
 }

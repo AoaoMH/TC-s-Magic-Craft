@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tcmagic:mandrake_root",
+    "minecraft:flower_pot"
+  ],
+  "result": {
+    "id": "tcmagic:screaming_mandrake"
+  }
+}

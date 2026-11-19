@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " AT",
+    " SB",
+    "E  "
+  ],
+  "key": {
+    "T": "minecraft:diamond",
+    "A": "tcmagic:dementor_shroud",
+    "B": "tcmagic:tentacula_leaf",
+    "S": "minecraft:blaze_rod",
+    "E": "tcmagic:troll_tusk"
+  },
+  "result": {
+    "id": "tcmagic:umbral_staff_blank"
+  }
+}

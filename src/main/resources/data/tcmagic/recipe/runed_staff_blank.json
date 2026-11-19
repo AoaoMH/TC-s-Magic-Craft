@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " AT",
+    " SB",
+    "E  "
+  ],
+  "key": {
+    "T": "tcmagic:moonstone",
+    "A": "tcmagic:pixie_wing",
+    "B": "tcmagic:pixie_wing",
+    "S": "minecraft:stick",
+    "E": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "tcmagic:runed_staff_blank"
+  }
+}

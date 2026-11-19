@@ -51,6 +51,7 @@ final class TestPlayers {
         player.setGameMode(GameType.SURVIVAL);
         Vec3 pos = helper.absoluteVec(new Vec3(x, y, z));
         player.snapTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
+        level.getChunkSource().move(player);
         return player;
     }
 

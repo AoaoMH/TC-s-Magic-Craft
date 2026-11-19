@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:novice_wand",
+  "addition": "tcmagic:troll_whisker",
+  "result": {
+    "id": "tcmagic:novice_wand",
+    "components": {
+      "tcmagic:wand_core": "tcmagic:troll_whisker"
+    }
+  }
+}

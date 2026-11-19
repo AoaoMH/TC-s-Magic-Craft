@@ -1,0 +1,176 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "power_1",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 5.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -9.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_2",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "outfit_mend",
+          "perk": "tcmagic:reparo/outfit_mend",
+          "tags": [
+            "tcmagic:defense"
+          ],
+          "icon": "tcmagic:defense"
+        },
+        {
+          "id": "masterwork",
+          "perk": "tcmagic:reparo/masterwork",
+          "icon": "tcmagic:drop_bonus"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -9.0
+            }
+          ]
+        },
+        {
+          "id": "power_4",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "min_repair_5",
+          "stats": [
+            {
+              "stat": "tcmagic:min_repair",
+              "add": 15.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "mend_other",
+          "perk": "tcmagic:reparo/mend_other",
+          "icon": "tcmagic:ally_share"
+        },
+        {
+          "id": "preserve",
+          "perk": "tcmagic:reparo/preserve",
+          "icon": "tcmagic:utility"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_7",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 8.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -9.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_8",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "min_repair_9",
+          "stats": [
+            {
+              "stat": "tcmagic:min_repair",
+              "add": 15.0
+            }
+          ]
+        },
+        {
+          "id": "power_9",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 10.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "full_restore",
+          "perk": "tcmagic:reparo/full_restore",
+          "icon": "tcmagic:healing"
+        },
+        {
+          "id": "emergency",
+          "perk": "tcmagic:reparo/emergency",
+          "icon": "tcmagic:auto_trigger"
+        }
+      ]
+    }
+  ]
+}

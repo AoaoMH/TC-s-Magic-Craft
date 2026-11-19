@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "tcmagic:novice_wand",
+  "addition": "tcmagic:apprentice_staff_blank",
+  "result": {
+    "id": "tcmagic:apprentice_staff"
+  }
+}

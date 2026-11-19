@@ -1,0 +1,13 @@
+{
+  "levels": [
+    { "options": [ { "id": "cd_1a", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] }, { "id": "cd_1b", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.4 } ] } ] },
+    { "options": [ { "id": "cd_2", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] } ] },
+    { "options": [ { "id": "cd_3a", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] }, { "id": "cd_3b", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.3 } ] } ] },
+    { "options": [ { "id": "cd_4a", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] }, { "id": "cd_4b", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.3 } ] } ] },
+    { "options": [ { "id": "cd_5", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] } ] },
+    { "options": [ { "id": "cd_6a", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] }, { "id": "cd_6b", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.3 } ] } ] },
+    { "options": [ { "id": "cd_7a", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] }, { "id": "cd_7b", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.3 } ] } ] },
+    { "options": [ { "id": "cd_8", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] } ] },
+    { "options": [ { "id": "cd_9a", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.2 } ] }, { "id": "cd_9b", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.3 } ] } ] }
+  ]
+}

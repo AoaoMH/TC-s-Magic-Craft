@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "tcmagic:item/archmage_staff",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 8028040
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 10923190
+      }
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "power_1",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 2.5
+            }
+          ]
+        },
+        {
+          "id": "radius_1",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_2",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -2.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "demolish",
+          "perk": "tcmagic:bombarda/demolish",
+          "tags": [
+            "tcmagic:environment",
+            "tcmagic:gathering"
+          ],
+          "icon": "tcmagic:gathering"
+        },
+        {
+          "id": "shockwave",
+          "perk": "tcmagic:bombarda/shockwave",
+          "tags": [
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:knockback"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_4",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 2.5
+            }
+          ]
+        },
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_5",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "shrapnel",
+          "perk": "tcmagic:bombarda/shrapnel",
+          "icon": "tcmagic:split_multi"
+        },
+        {
+          "id": "blast_jump",
+          "perk": "tcmagic:bombarda/blast_jump",
+          "tags": [
+            "tcmagic:mobility"
+          ],
+          "icon": "tcmagic:mobility"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.8
+            }
+          ]
+        },
+        {
+          "id": "power_7",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "radius_8",
+          "stats": [
+            {
+              "stat": "tcmagic:radius",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_9",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 3.0
+            }
+          ]
+        },
+        {
+          "id": "range_9",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cluster",
+          "perk": "tcmagic:bombarda/cluster",
+          "icon": "tcmagic:area_spread"
+        },
+        {
+          "id": "implosion",
+          "perk": "tcmagic:bombarda/implosion",
+          "tags": [
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:control"
+        }
+      ]
+    }
+  ]
+}

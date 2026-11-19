@@ -1,0 +1,181 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "range_1",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 3.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_2",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "phase_wall",
+          "perk": "tcmagic:apparate/phase_wall",
+          "icon": "tcmagic:pierce"
+        },
+        {
+          "id": "afterimage",
+          "perk": "tcmagic:apparate/afterimage",
+          "tags": [
+            "tcmagic:control"
+          ],
+          "icon": "tcmagic:stun"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_4",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 3.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_5",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "ambush",
+          "perk": "tcmagic:apparate/ambush",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:combat"
+        },
+        {
+          "id": "vanish",
+          "perk": "tcmagic:apparate/vanish",
+          "tags": [
+            "tcmagic:defense"
+          ],
+          "icon": "tcmagic:shadow"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "multiply": -0.15
+            }
+          ]
+        },
+        {
+          "id": "range_7",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "safe_blink",
+          "perk": "tcmagic:apparate/safe_blink",
+          "icon": "tcmagic:defense"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_9",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "multiply": -0.2
+            }
+          ]
+        },
+        {
+          "id": "range_9",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "side_along",
+          "perk": "tcmagic:apparate/side_along",
+          "tags": [
+            "tcmagic:utility"
+          ],
+          "icon": "tcmagic:ally_share"
+        },
+        {
+          "id": "snap_back",
+          "perk": "tcmagic:apparate/snap_back",
+          "icon": "tcmagic:auto_trigger"
+        }
+      ]
+    }
+  ]
+}

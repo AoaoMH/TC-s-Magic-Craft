@@ -1,0 +1,61 @@
+{
+  "levels": [
+    {
+      "options": [
+        { "id": "duration_1", "stats": [ { "stat": "tcmagic:duration", "add": 0.5 } ] },
+        { "id": "cooldown_1", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "duration_2", "stats": [ { "stat": "tcmagic:duration", "add": 0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "combat_3", "stats": [ { "stat": "tcmagic:duration", "add": 0.5 } ], "tags": [ "tcmagic:combat" ] },
+        { "id": "utility_3", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "duration_4", "stats": [ { "stat": "tcmagic:duration", "add": 0.5 } ] },
+        { "id": "cooldown_4", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "duration_5", "stats": [ { "stat": "tcmagic:duration", "add": 0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "focus_6a", "stats": [ { "stat": "tcmagic:duration", "add": 0.5 } ], "tags": [ "tcmagic:control" ] },
+        { "id": "focus_6b", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "duration_7", "stats": [ { "stat": "tcmagic:duration", "add": 0.5 } ] },
+        { "id": "cooldown_7", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "cooldown_8", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "duration_9", "stats": [ { "stat": "tcmagic:duration", "add": 0.5 } ] },
+        { "id": "cooldown_9", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.5 } ] }
+      ]
+    },
+    {
+      "options": [
+        { "id": "capstone_a", "stats": [ { "stat": "tcmagic:duration", "add": 1.0 } ], "tags": [ "tcmagic:arcane" ] },
+        { "id": "capstone_b", "stats": [ { "stat": "tcmagic:cooldown", "add": -0.5 } ], "tags": [ "tcmagic:utility" ] }
+      ]
+    }
+  ]
+}

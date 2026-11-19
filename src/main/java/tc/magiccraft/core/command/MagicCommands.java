@@ -21,11 +21,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import tc.magiccraft.TcMagic;
+import tc.magiccraft.core.MagicCore;
 import tc.magiccraft.core.MagicRegistries;
 import tc.magiccraft.core.player.SpellLearning;
 import tc.magiccraft.core.progression.MagicProgress;
 import tc.magiccraft.core.progression.TalentProgress;
-import tc.magiccraft.core.progression.TalentTreeManager;
 import tc.magiccraft.core.spell.SpellText;
 
 /** {@code /tcmagic} administrative commands for spells, magic level, and talents. */
@@ -34,6 +34,7 @@ final class MagicCommands {
     private static final String PLAYERS = "players";
     private static final String SPELL = "spell";
     private static final String LEVEL = "level";
+    private static final String AMOUNT = "amount";
     private static final DynamicCommandExceptionType UNKNOWN_SPELL = new DynamicCommandExceptionType(
             id -> Component.translatableEscape("commands.tcmagic.spell.unknown", id));
 
@@ -55,7 +56,11 @@ final class MagicCommands {
                 .then(Commands.literal("talent")
                         .then(Commands.literal("reset")
                                 .then(Commands.argument(PLAYERS, EntityArgument.players())
-                                        .executes(MagicCommands::resetTalents)))));
+                                        .executes(MagicCommands::resetTalents)))
+                        .then(Commands.literal("bonus")
+                                .then(Commands.argument(PLAYERS, EntityArgument.players())
+                                        .then(Commands.argument(AMOUNT, IntegerArgumentType.integer(0))
+                                                .executes(MagicCommands::setBonusPoints))))));
     }
 
     private static ArgumentBuilder<CommandSourceStack, ?> spellArguments(boolean learn) {
@@ -92,7 +97,7 @@ final class MagicCommands {
         int targetLevel = IntegerArgumentType.getInteger(context, LEVEL);
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYERS);
         for (ServerPlayer player : players) {
-            TalentProgress.setLevel(player, targetLevel, TalentTreeManager.current());
+            TalentProgress.setLevel(player, targetLevel);
         }
         int count = players.size();
         context.getSource().sendSuccess(() -> Component.translatable("commands.tcmagic.progress.setlevel.success", count, targetLevel), true);
@@ -102,10 +107,27 @@ final class MagicCommands {
     private static int resetTalents(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYERS);
         for (ServerPlayer player : players) {
-            TalentProgress.resetTalents(player, TalentTreeManager.current());
+            TalentProgress.resetAll(player);
         }
         int count = players.size();
         context.getSource().sendSuccess(() -> Component.translatable("commands.tcmagic.talent.reset.success", count), true);
+        return count;
+    }
+
+    private static int setBonusPoints(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        int requested = IntegerArgumentType.getInteger(context, AMOUNT);
+        int max = Math.max(0, MagicCore.SPELL_CONFIG.maxBonusTalentPoints());
+        int applied = Math.min(requested, max);
+        Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYERS);
+        for (ServerPlayer player : players) {
+            TalentProgress.setBonusPoints(player, applied);
+        }
+        int count = players.size();
+        if (requested > max) {
+            context.getSource().sendSuccess(() -> Component.translatable("commands.tcmagic.talent.bonus.clamped", count, applied, requested), true);
+        } else {
+            context.getSource().sendSuccess(() -> Component.translatable("commands.tcmagic.talent.bonus.success", count, applied), true);
+        }
         return count;
     }
 }

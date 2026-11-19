@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " AT",
+    " SB",
+    "E  "
+  ],
+  "key": {
+    "T": "minecraft:amethyst_shard",
+    "A": "tcmagic:moondew_drop",
+    "B": "tcmagic:moondew_drop",
+    "S": "minecraft:stick",
+    "E": "minecraft:stick"
+  },
+  "result": {
+    "id": "tcmagic:apprentice_staff_blank"
+  }
+}

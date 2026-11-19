@@ -1,6 +1,12 @@
 package tc.magiccraft.core.cast;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Stream;
 
 import net.minecraft.core.BlockPos;
@@ -12,6 +18,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import tc.magiccraft.TcMagic;
 import tc.magiccraft.core.player.MagicData;
 
@@ -22,6 +30,13 @@ import tc.magiccraft.core.player.MagicData;
  */
 @EventBusSubscriber(modid = TcMagic.MODID)
 public final class FollowingLight {
+    public static final int MAX_BEACONS = 3;
+    public static final int BEACON_DURATION_TICKS = 12000;
+    private static final Map<UUID, Deque<BeaconEntry>> BEACONS = new HashMap<>();
+
+    private record BeaconEntry(GlobalPos pos, long expiresAtTick) {
+    }
+
     private FollowingLight() {
     }
 
@@ -47,6 +62,31 @@ public final class FollowingLight {
         }
     }
 
+    /** Leaves a stationary light block at the player's current air spot for 10 minutes (max 3). */
+    public static Optional<GlobalPos> placeBeacon(ServerPlayer player) {
+        Optional<GlobalPos> spot = findSpot(player, Optional.empty());
+        if (spot.isEmpty()) {
+            return Optional.empty();
+        }
+        GlobalPos target = spot.get();
+        ServerLevel level = player.level();
+        level.setBlockAndUpdate(target.pos(), Blocks.LIGHT.defaultBlockState());
+        Deque<BeaconEntry> deque = BEACONS.computeIfAbsent(player.getUUID(), ignored -> new ArrayDeque<>());
+        long now = level.getGameTime();
+        deque.removeIf(existing -> existing.pos().equals(target));
+        while (deque.size() >= MAX_BEACONS) {
+            BeaconEntry oldest = deque.removeFirst();
+            removeBeaconBlock(level.getServer(), oldest.pos());
+        }
+        deque.addLast(new BeaconEntry(target, now + BEACON_DURATION_TICKS));
+        return Optional.of(target);
+    }
+
+    public static int beaconCount(ServerPlayer player) {
+        Deque<BeaconEntry> deque = BEACONS.get(player.getUUID());
+        return deque != null ? deque.size() : 0;
+    }
+
     /**
      * Finds the best non-solid air spot for the invisible light block around the player's head,
      * staying safely out of solid ceilings/walls in 2-block-high tunnels.
@@ -66,10 +106,49 @@ public final class FollowingLight {
         }
     }
 
+    private static void removeBeaconBlock(MinecraftServer server, GlobalPos pos) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (MagicData.of(player).lightPos().filter(pos::equals).isPresent()) {
+                return;
+            }
+        }
+        remove(server, pos);
+    }
+
     @SubscribeEvent
     static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             clear(player);
         }
+    }
+
+    @SubscribeEvent
+    static void onServerTick(ServerTickEvent.Post event) {
+        if (BEACONS.isEmpty()) {
+            return;
+        }
+        MinecraftServer server = event.getServer();
+        Iterator<Map.Entry<UUID, Deque<BeaconEntry>>> mapIt = BEACONS.entrySet().iterator();
+        while (mapIt.hasNext()) {
+            Deque<BeaconEntry> deque = mapIt.next().getValue();
+            while (!deque.isEmpty()) {
+                BeaconEntry head = deque.peekFirst();
+                ServerLevel level = server.getLevel(head.pos().dimension());
+                if (level == null || level.getGameTime() >= head.expiresAtTick()) {
+                    deque.removeFirst();
+                    removeBeaconBlock(server, head.pos());
+                } else {
+                    break;
+                }
+            }
+            if (deque.isEmpty()) {
+                mapIt.remove();
+            }
+        }
+    }
+
+    @SubscribeEvent
+    static void onServerStopped(ServerStoppedEvent event) {
+        BEACONS.clear();
     }
 }

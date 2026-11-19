@@ -1,0 +1,182 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        },
+        {
+          "id": "power_1",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_2",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "lightweight",
+          "perk": "tcmagic:swiftness/lightweight",
+          "icon": "tcmagic:mobility"
+        },
+        {
+          "id": "charge",
+          "perk": "tcmagic:swiftness/charge",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:knockback"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_4",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 6.0
+            }
+          ]
+        },
+        {
+          "id": "duration_4",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_5",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "companionship",
+          "perk": "tcmagic:swiftness/companionship",
+          "icon": "tcmagic:ally_share"
+        },
+        {
+          "id": "dodge",
+          "perk": "tcmagic:swiftness/dodge",
+          "tags": [
+            "tcmagic:defense"
+          ],
+          "icon": "tcmagic:shield_absorb"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -3.0
+            }
+          ]
+        },
+        {
+          "id": "power_7",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 10.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_8",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_9",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 3.0
+            }
+          ]
+        },
+        {
+          "id": "power_9",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 10.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "phantom_step",
+          "perk": "tcmagic:swiftness/phantom_step",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:pierce"
+        },
+        {
+          "id": "perpetual_motion",
+          "perk": "tcmagic:swiftness/perpetual_motion",
+          "icon": "tcmagic:auto_trigger"
+        }
+      ]
+    }
+  ]
+}

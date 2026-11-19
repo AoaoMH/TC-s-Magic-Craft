@@ -5,6 +5,142 @@
     "component": "tcmagic:spell",
     "cases": [
       {
+        "when": "tcmagic:chain_lightning",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 4387583
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:arcane_missiles",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 12413951
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:life_drain",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 12199497
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:swiftness",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 7272392
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:stone_skin",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 10393483
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:ore_sense",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16765516
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:smelt",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 15891765
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:conjure_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 9018542
+            }
+          ]
+        }
+      },
+      {
         "when": "tcmagic:lumos",
         "model": {
           "type": "minecraft:model",
@@ -102,6 +238,210 @@
             {
               "type": "minecraft:constant",
               "value": 7332000
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:incendio",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16739115
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:glacius",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 9169407
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:bombarda",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16728870
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:diffindo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 13361900
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:depulso",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 6070015
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:episkey",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16223141
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:arresto_momentum",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 10417631
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:apparate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 9199359
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:defodio",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 13011787
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:aguamenti",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 3520255
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:herbivicus",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 6806107
+            }
+          ]
+        }
+      },
+      {
+        "when": "tcmagic:reparo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "tcmagic:item/spell_book",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 15123034
             }
           ]
         }

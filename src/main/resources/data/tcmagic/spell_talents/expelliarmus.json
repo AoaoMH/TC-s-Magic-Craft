@@ -1,0 +1,171 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        },
+        {
+          "id": "range_1",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_2",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "snatch",
+          "perk": "tcmagic:expelliarmus/snatch",
+          "tags": [
+            "tcmagic:utility"
+          ],
+          "icon": "tcmagic:direct_pickup"
+        },
+        {
+          "id": "press_advantage",
+          "perk": "tcmagic:expelliarmus/press_advantage",
+          "icon": "tcmagic:knockback"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_4",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 6.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_5",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "strip_gear",
+          "perk": "tcmagic:expelliarmus/strip_gear",
+          "icon": "tcmagic:drop_bonus"
+        },
+        {
+          "id": "disarm_impact",
+          "perk": "tcmagic:expelliarmus/disarm_impact",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:stun"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_7",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.2
+            }
+          ]
+        },
+        {
+          "id": "hit_radius_7",
+          "stats": [
+            {
+              "stat": "tcmagic:hit_radius",
+              "add": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_8",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "momentum_refund",
+          "perk": "tcmagic:expelliarmus/momentum_refund",
+          "icon": "tcmagic:auto_trigger"
+        },
+        {
+          "id": "weaken_target",
+          "perk": "tcmagic:expelliarmus/weaken_target",
+          "icon": "tcmagic:vulnerable_mark"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "chain_disarm",
+          "perk": "tcmagic:expelliarmus/chain_disarm",
+          "icon": "tcmagic:chain_bounce"
+        },
+        {
+          "id": "counter_spell",
+          "perk": "tcmagic:expelliarmus/counter_spell",
+          "icon": "tcmagic:control"
+        }
+      ]
+    }
+  ]
+}

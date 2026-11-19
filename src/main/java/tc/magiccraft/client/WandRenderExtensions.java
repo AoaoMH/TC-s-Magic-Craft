@@ -1,5 +1,7 @@
 package tc.magiccraft.client;
 
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.HumanoidModel;
@@ -12,7 +14,9 @@ import net.neoforged.fml.common.asm.enumextension.EnumProxy;
 import net.neoforged.neoforge.client.IArmPoseTransformer;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
 import tc.magiccraft.content.wizarding.WizardingItems;
+import tc.magiccraft.core.item.WandItem;
 
 /**
  * Connects all wizarding wands to {@link WandCastAnimator} for custom first-person and
@@ -47,7 +51,11 @@ public final class WandRenderExtensions {
     private WandRenderExtensions() {
     }
 
+    static List<WandItem> targetWands() {
+        return WizardingItems.ALL_WANDS.stream().map(DeferredItem::get).toList();
+    }
+
     public static void register(RegisterClientExtensionsEvent event) {
-        WizardingItems.WANDS.forEach(wand -> event.registerItem(WAND_EXTENSIONS, wand.get()));
+        targetWands().forEach(wand -> event.registerItem(WAND_EXTENSIONS, wand));
     }
 }

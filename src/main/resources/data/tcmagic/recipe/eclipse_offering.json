@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tcmagic:moondew_drop",
+    "tcmagic:moondew_drop",
+    "tcmagic:dementor_shroud",
+    "tcmagic:pixie_wing",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "tcmagic:eclipse_offering"
+  }
+}

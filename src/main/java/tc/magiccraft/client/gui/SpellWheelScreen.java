@@ -19,6 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import tc.magiccraft.client.ClientKeybinds;
 import tc.magiccraft.client.ClientMagicState;
+import tc.magiccraft.core.item.WandBasicAttack;
 import tc.magiccraft.core.network.BindSpellPayload;
 import tc.magiccraft.core.player.MagicData;
 import tc.magiccraft.core.player.SpellSlot;
@@ -42,6 +43,7 @@ public final class SpellWheelScreen extends Screen {
     private boolean interacted;
     private int ticksOpen;
     private int lastHovered = -1;
+    private int currentPage;
 
     public SpellWheelScreen(boolean openedWithHold) {
         super(Component.translatable("screen.tcmagic.spell_wheel"));
@@ -71,12 +73,12 @@ public final class SpellWheelScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractRenderState(graphics, mouseX, mouseY, a);
         MagicData data = ClientMagicState.data();
-        List<Identifier> learned = data.learnedSpells();
+        List<Identifier> entries = SpellWheelLayout.wheelEntries(data.learnedSpells());
         double cx = width / 2.0;
         double cy = height / 2.0;
         Matrix3x2f pose = new Matrix3x2f(graphics.pose());
 
-        if (learned.isEmpty()) {
+        if (entries.isEmpty()) {
             lastHovered = -1;
             graphics.submitGuiElementRenderState(RadialSectorRenderState.circle(pose, cx, cy, 56.0, 0xCC111624, 0xCC0B0E17, null));
             graphics.submitGuiElementRenderState(RadialSectorRenderState.sector(pose, cx, cy, 55.0, 56.5, 0.0, Math.PI * 2.0, 0xFF475473, 0xFF475473, null));
@@ -88,8 +90,11 @@ public final class SpellWheelScreen extends Screen {
             return;
         }
 
+        int pages = SpellWheelLayout.pageCount(entries.size());
+        currentPage = SpellWheelLayout.clampPage(currentPage, entries.size());
+        List<Identifier> pageSpells = SpellWheelLayout.pageSlice(entries, currentPage);
         long gameTime = ClientMagicState.gameTime();
-        int count = learned.size();
+        int count = pageSpells.size();
         int hovered = SpellWheelLayout.hoveredIndex(mouseX, mouseY, cx, cy, count, INNER_RADIUS, HOVER_OUTER_RADIUS);
         lastHovered = hovered;
 
@@ -100,7 +105,7 @@ public final class SpellWheelScreen extends Screen {
                 pose, cx, cy, INNER_RADIUS - 1.5, OUTER_RADIUS + 1.5, 0.0, Math.PI * 2.0, 0x80070910, 0x80070910, null));
 
         for (int index = 0; index < count; index++) {
-            Identifier spellId = learned.get(index);
+            Identifier spellId = pageSpells.get(index);
             boolean isHovered = index == hovered;
             boolean active = ClientMagicState.isSpellActive(spellId);
             double midAngle = SpellWheelLayout.centerAngle(index, count);
@@ -129,16 +134,18 @@ public final class SpellWheelScreen extends Screen {
         graphics.nextStratum();
 
         if (hovered >= 0) {
-            Identifier hoveredSpell = learned.get(hovered);
-            drawFittedCenteredText(graphics, SpellText.name(hoveredSpell), (int) cx, (int) cy - 10, (int) (HUB_RADIUS * 1.75), 0xFFFFE599);
-            drawFittedCenteredText(graphics, Component.translatable("screen.tcmagic.spell_wheel.bind_hint"), (int) cx, (int) cy + 4, (int) (HUB_RADIUS * 1.75), 0xFFB8C4DC);
+            Identifier hoveredSpell = pageSpells.get(hovered);
+            drawFittedCenteredText(graphics, SpellText.name(hoveredSpell), (int) cx, (int) cy - 16, (int) (HUB_RADIUS * 1.65), 0xFFFFE599);
+            drawFittedCenteredText(graphics, Component.translatable("screen.tcmagic.spell_wheel.bind_hint"), (int) cx, (int) cy - 3, (int) (HUB_RADIUS * 1.75), 0xFFB8C4DC);
         } else {
-            drawFittedCenteredText(graphics, Component.translatable("screen.tcmagic.spell_wheel"), (int) cx, (int) cy - 10, (int) (HUB_RADIUS * 1.75), 0xFFE2E8F6);
-            drawFittedCenteredText(graphics, Component.translatable("screen.tcmagic.spell_wheel.bind_hint"), (int) cx, (int) cy + 4, (int) (HUB_RADIUS * 1.75), 0xFF93A0BC);
+            drawFittedCenteredText(graphics, Component.translatable("screen.tcmagic.spell_wheel"), (int) cx, (int) cy - 16, (int) (HUB_RADIUS * 1.65), 0xFFE2E8F6);
+            drawFittedCenteredText(graphics, Component.translatable("screen.tcmagic.spell_wheel.bind_hint"), (int) cx, (int) cy - 3, (int) (HUB_RADIUS * 1.75), 0xFF93A0BC);
         }
+        drawFittedCenteredText(graphics, Component.translatable("screen.tcmagic.spell_wheel.page", currentPage + 1, pages),
+                (int) cx, (int) cy + 11, (int) (HUB_RADIUS * 1.5), pages > 1 ? 0xFF7CE8FF : 0xFF7E8AA8);
 
         for (int index = 0; index < count; index++) {
-            Identifier spellId = learned.get(index);
+            Identifier spellId = pageSpells.get(index);
             boolean isHovered = index == hovered;
             double itemRadius = isHovered ? ITEM_RADIUS + 2.5 : ITEM_RADIUS;
             SpellWheelLayout.Point pos = SpellWheelLayout.itemCenter(index, count, cx, cy, itemRadius);
@@ -154,7 +161,7 @@ public final class SpellWheelScreen extends Screen {
                 graphics.centeredText(font, cd, nx, ny - 7, 0xFFFFFFFF);
             }
 
-            String slotBadges = slotBadges(data.slotsFor(spellId));
+            String slotBadges = wheelSlotBadges(data, spellId);
             if (!slotBadges.isEmpty()) {
                 float scale = 0.7F;
                 int badgeW = (int) (font.width(slotBadges) * scale);
@@ -171,12 +178,12 @@ public final class SpellWheelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        List<Identifier> learned = ClientMagicState.data().learnedSpells();
-        int hovered = SpellWheelLayout.hoveredIndex(event.x(), event.y(), width / 2.0, height / 2.0, learned.size(), INNER_RADIUS, HOVER_OUTER_RADIUS);
+        List<Identifier> pageSpells = currentPageSpells();
+        int hovered = SpellWheelLayout.hoveredIndex(event.x(), event.y(), width / 2.0, height / 2.0, pageSpells.size(), INNER_RADIUS, HOVER_OUTER_RADIUS);
         if (hovered < 0) {
             return super.mouseClicked(event, doubleClick);
         }
-        Identifier spell = learned.get(hovered);
+        Identifier spell = pageSpells.get(hovered);
         if (event.button() == 0) {
             bind(SpellSlot.LEFT, spell);
             return true;
@@ -189,15 +196,32 @@ public final class SpellWheelScreen extends Screen {
     }
 
     @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        List<Identifier> entries = SpellWheelLayout.wheelEntries(ClientMagicState.data().learnedSpells());
+        int pages = SpellWheelLayout.pageCount(entries.size());
+        if (pages <= 1 || scrollY == 0.0) {
+            return super.mouseScrolled(x, y, scrollX, scrollY);
+        }
+        int delta = scrollY < 0.0 ? 1 : -1;
+        int next = SpellWheelLayout.clampPage(currentPage + delta, entries.size());
+        if (next != currentPage) {
+            currentPage = next;
+            lastHovered = -1;
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.05F));
+        }
+        return true;
+    }
+
+    @Override
     public boolean keyPressed(KeyEvent event) {
         if (tapMode && ClientKeybinds.SPELL_WHEEL.matches(event)) {
             onClose();
             return true;
         }
         if (lastHovered >= 0) {
-            List<Identifier> learned = ClientMagicState.data().learnedSpells();
-            if (lastHovered < learned.size()) {
-                Identifier spell = learned.get(lastHovered);
+            List<Identifier> pageSpells = currentPageSpells();
+            if (lastHovered < pageSpells.size()) {
+                Identifier spell = pageSpells.get(lastHovered);
                 for (SpellSlot slot : SpellSlot.HOTBAR) {
                     if (ClientKeybinds.hotbarKey(slot).matches(event)) {
                         bind(slot, spell);
@@ -207,6 +231,12 @@ public final class SpellWheelScreen extends Screen {
             }
         }
         return super.keyPressed(event);
+    }
+
+    private List<Identifier> currentPageSpells() {
+        List<Identifier> entries = SpellWheelLayout.wheelEntries(ClientMagicState.data().learnedSpells());
+        currentPage = SpellWheelLayout.clampPage(currentPage, entries.size());
+        return SpellWheelLayout.pageSlice(entries, currentPage);
     }
 
     @Override
@@ -239,6 +269,14 @@ public final class SpellWheelScreen extends Screen {
         interacted = true;
         ClientPacketDistributor.sendToServer(new BindSpellPayload(slot, Optional.of(spell)));
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.15F));
+    }
+
+    private static String wheelSlotBadges(MagicData data, Identifier spellId) {
+        List<SpellSlot> slots = new ArrayList<>(data.slotsFor(spellId));
+        if (WandBasicAttack.ID.equals(spellId) && data.leftSpell().isEmpty() && !slots.contains(SpellSlot.LEFT)) {
+            slots.addFirst(SpellSlot.LEFT);
+        }
+        return slotBadges(slots);
     }
 
     private static String slotBadges(List<SpellSlot> slots) {

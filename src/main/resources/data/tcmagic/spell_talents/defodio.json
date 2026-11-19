@@ -1,0 +1,172 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "dig_speed_1",
+          "stats": [
+            {
+              "stat": "tcmagic:dig_speed",
+              "add": 0.25
+            }
+          ]
+        },
+        {
+          "id": "dig_range_1",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_2",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "excavate_3x3",
+          "perk": "tcmagic:defodio/excavate_3x3",
+          "icon": "tcmagic:area_spread"
+        },
+        {
+          "id": "vein_mine",
+          "perk": "tcmagic:defodio/vein_mine",
+          "icon": "tcmagic:chain_bounce"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_4",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        },
+        {
+          "id": "dig_speed_4",
+          "stats": [
+            {
+              "stat": "tcmagic:dig_speed",
+              "add": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_5",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "fortune",
+          "perk": "tcmagic:defodio/fortune",
+          "icon": "tcmagic:drop_bonus"
+        },
+        {
+          "id": "silk_touch",
+          "perk": "tcmagic:defodio/silk_touch",
+          "icon": "tcmagic:gathering"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "duration_7",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 3.0
+            }
+          ]
+        },
+        {
+          "id": "dig_range_7",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "power_8",
+          "stats": [
+            {
+              "stat": "tcmagic:power",
+              "add": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "direct_drops",
+          "perk": "tcmagic:defodio/direct_drops",
+          "icon": "tcmagic:direct_pickup"
+        },
+        {
+          "id": "dig_speed_9",
+          "stats": [
+            {
+              "stat": "tcmagic:dig_speed",
+              "add": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "pierce_3",
+          "perk": "tcmagic:defodio/pierce_3",
+          "icon": "tcmagic:pierce"
+        },
+        {
+          "id": "shatter_rock",
+          "perk": "tcmagic:defodio/shatter_rock",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:combat"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "levels": [
+    {
+      "options": [
+        {
+          "id": "duration_1",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        },
+        {
+          "id": "cooldown_1",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_2",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "heavy_fall",
+          "perk": "tcmagic:wingardium_leviosa/heavy_fall",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:combat"
+        },
+        {
+          "id": "soft_landing",
+          "perk": "tcmagic:wingardium_leviosa/soft_landing",
+          "icon": "tcmagic:defense"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "drag_speed_4",
+          "stats": [
+            {
+              "stat": "tcmagic:drag_speed",
+              "multiply": 0.3
+            }
+          ]
+        },
+        {
+          "id": "duration_4",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_5",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "fling",
+          "perk": "tcmagic:wingardium_leviosa/fling",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:knockback"
+        },
+        {
+          "id": "tether",
+          "perk": "tcmagic:wingardium_leviosa/tether",
+          "icon": "tcmagic:split_multi"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "range_7",
+          "stats": [
+            {
+              "stat": "tcmagic:range",
+              "add": 4.0
+            }
+          ]
+        },
+        {
+          "id": "duration_7",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "drag_speed_8",
+          "stats": [
+            {
+              "stat": "tcmagic:drag_speed",
+              "multiply": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "cooldown_9",
+          "stats": [
+            {
+              "stat": "tcmagic:cooldown",
+              "add": -1.4
+            }
+          ]
+        },
+        {
+          "id": "duration_9",
+          "stats": [
+            {
+              "stat": "tcmagic:duration",
+              "add": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "id": "meteor_slam",
+          "perk": "tcmagic:wingardium_leviosa/meteor_slam",
+          "tags": [
+            "tcmagic:combat"
+          ],
+          "icon": "tcmagic:area_spread"
+        },
+        {
+          "id": "self_flight",
+          "perk": "tcmagic:wingardium_leviosa/self_flight",
+          "tags": [
+            "tcmagic:mobility"
+          ],
+          "icon": "tcmagic:mobility"
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,18 @@ public non-sealed interface SustainedSpell extends Spell {
      */
     Optional<Effect> begin(CastContext context);
 
+    enum EndReason {
+        MANUAL,
+        EXPIRED,
+        INTERRUPTED
+    }
+
     interface Effect {
+        /** Called right after the session becomes active; return false to end it immediately. */
+        default boolean onStarted() {
+            return true;
+        }
+
         /**
          * Called every server tick while the effect runs.
          *
@@ -34,6 +45,16 @@ public non-sealed interface SustainedSpell extends Spell {
 
         /** Called exactly once when the effect ends, for any reason. */
         void end();
+
+        /** Called when ending with context on whether the caster ended it manually or it timed out. */
+        default void end(EndReason reason) {
+            end();
+        }
+
+        /** Whether this effect expires automatically after its resolved duration. */
+        default boolean expiresWithDuration() {
+            return true;
+        }
 
         /** Whether the caster's wand tip glows while this effect runs. */
         default boolean lightsWand() {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "OTO",
+    "OOO"
+  ],
+  "key": {
+    "S": "tcmagic:dementor_shroud",
+    "M": "tcmagic:moonstone",
+    "O": "minecraft:obsidian",
+    "T": "tcmagic:troll_tusk"
+  },
+  "result": {
+    "id": "tcmagic:eclipse_altar"
+  }
+}
